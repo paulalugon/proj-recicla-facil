@@ -55,7 +55,7 @@
 | Ana                  | Receber dicas de separação do lixo                | Evitar entregar materiais misturados                          |
 | Sr. João             | Cadastrar minha cooperativa na plataforma         | Ser encontrado e receber mais materiais                       |
 | Sr. João             | Atualizar lista de materiais aceitos              | Garantir que só recebamos materiais adequados                 |
-| Sr. João             | Ver histórico de recebimento de coletas                          | Planejar a logística de forma eficiente                       |
+| Sr. João             | Ver histórico de recebimento de coletas           | Planejar a logística de forma eficiente                       |
 | Sr. João             | Acessar estatísticas de recebimento               | Medir impacto, atrair parceiros e motivar a equipe            |
 | Carlos               | Encontrar pontos que aceitem grandes volumes      | Descartar resíduos de forma adequada e segura                 |
 | Carlos               | Registrar histórico visual da reciclagem          | Acompanhar impacto ambiental e relatórios de sustentabilidade |
@@ -122,7 +122,7 @@
 
 ## Diagrama de Casos de Uso  
 
-![Diagrama de Casos de Uso](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-2-e2-proj-int-t4-ads-2-t4-recicla-facil/blob/main/docs/img/diagrama_caso_de_uso.png "Diagrama de Casos de Uso")
+![Diagrama de Casos de Uso](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-2-e2-projeto-int-t4-ads-2025-2-recicla-facil/blob/main/docs/img/diagrama_caso_de_uso.png "Diagrama de Casos de Uso")
 
 
 **Atores identificados:** Pessoa Física, Pessoa Jurídica, Funcionário de ONG.  

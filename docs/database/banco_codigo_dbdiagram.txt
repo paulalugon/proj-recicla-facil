@@ -1,0 +1,87 @@
+Table user {
+  id integer [primary key]
+  name varchar [not null]
+  email varchar [unique, not null]
+  password varchar [not null]
+  document varchar(14) [unique, not null]
+  document_type varchar(2) [not null] // CPF, CNPJ
+  user_type varchar [not null] // PF, PJ, ONG
+  phone varchar(30)
+  address_id integer [not null, unique, ref: - address.id]
+  points integer [not null, default: 0]
+  created_at timestamp [not null, default: `now()`]
+  updated_at timestamp [not null, default: `now()`]
+}
+
+Table address {
+  id integer [primary key]
+  street varchar(150) [not null]
+  number varchar(10) [not null]
+  neighborhood varchar(50) [not null]
+  complement varchar(50)
+  state varchar(2) [not null]
+  city varchar(100) [not null]
+  postal_code varchar (10) [not null]
+  latitude decimal(10,8) [not null]
+  longitude decimal(11,8) [not null]
+}
+
+Table organization {
+  id integer [primary key]
+  name varchar [not null]
+  description varchar [not null]
+  owner_id integer [not null, unique, ref: - user.id]
+}
+
+Table recycling_station {
+  id integer [primary key]
+  name varchar [not null]
+  address_id integer [not null, unique, ref: - address.id]
+  phone varchar(30)
+  instructions text
+  organization_id integer [not null, ref: > organization.id]
+  created_at timestamp [not null, default: `now()`]
+  updated_at timestamp [not null, default: `now()`]
+}
+
+//'PAPER', 'PLASTIC'
+Table material {
+  id integer [primary key]
+  name varchar [not null]
+  description varchar [not null]
+}
+
+Table recycling_station_material {
+  recycling_station_id integer [not null, ref: > recycling_station.id]
+  material_id integer [not null, ref: > material.id]
+  points_per_kg decimal(5,2) [not null, default: 1.0]
+}
+
+Table garbage_collection {
+  id integer [primary key]
+  recycling_station_id integer [not null, ref: > recycling_station.id]
+  user_id integer [not null, ref: > user.id]
+  date date [not null]
+  note text
+  points integer [not null, default: 0]
+  status varchar [not null, default: 'PENDING'] //'PENDING, CONFIRMED, REJECTED'
+  confirmation_staff_id integer [ref: > user.id]
+  confirmation_date timestamp
+  confirmation_note text
+  created_at timestamp [not null, default: `now()`]
+}
+
+Table garbage_collection_material {
+  id integer [primary key]
+  garbage_collection_id integer [not null, ref: > garbage_collection.id]
+  material_id integer [not null, ref: > material.id]
+  weight_kg decimal(8,2) [not null]
+  points integer [not null, default: 0]
+}
+
+Table garbage_collection_feedback {
+  id integer [primary key]
+  garbage_collection_id integer [not null, unique, ref: - garbage_collection.id]
+  comment text [not null]
+  rating integer [not null] // 1 a 5
+}

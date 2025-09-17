@@ -1,0 +1,140 @@
+@startuml
+' ===============================
+' CLASSES
+' ===============================
+class User {
+    - id: int
+    - name: string
+    - email: string
+    - password: string
+    - document: string
+    - documentType: DocumentType
+    - userType: UserType
+    - phone: string
+    - addressId: int
+    - points: int
+    - createdAt: DateTime
+    - updatedAt: DateTime
+    + setPoints(points: int): void
+}
+
+class Address {
+    - id: int
+    - street: string
+    - number: string
+    - neighborhood: string
+    - complement: string
+    - state: string
+    - city: string
+    - postalCode: string
+    - latitude: decimal
+    - longitude: decimal
+    + getClosestRecyclingStations(): List<RecyclingStation>
+    + validateAddress(): boolean
+}
+
+class Organization {
+    - id: int
+    - name: string
+    - description: string
+    - ownerId: int
+    + getRecyclingStations(): List<RecyclingStation>
+    + getStatistics(): OrganizationStatistics
+    + validateOwnership(userId: int): boolean
+}
+
+class RecyclingStation {
+    - id: int
+    - name: string
+    - addressId: int
+    - phone: string
+    - instructions: string
+    - organizationId: int
+    - createdAt: DateTime
+    - updatedAt: DateTime
+}
+
+class Material {
+    - id: int
+    - name: string
+    - description: string
+}
+
+class GarbageCollection {
+    - id: int
+    - recyclingStationId: int
+    - userId: int
+    - date: Date
+    - note: string
+    - points: int
+    - status: CollectionStatus
+    - confirmationStaffId: int
+    - confirmationDate: DateTime
+    - confirmationNote: string
+    - createdAt: DateTime
+    + calculateTotalPoints(): int
+    + confirm(staffId: int, note: string): boolean
+    + reject(staffId: int, reason: string): boolean
+    + getTotalWeight(): decimal
+}
+
+class GarbageCollectionFeedback {
+    - id: int
+    - garbageCollectionId: int
+    - comment: string
+    - rating: int
+    + validateRating(): boolean
+}
+
+' ===============================
+' ENUMS
+' ===============================
+enum DocumentType {
+    CPF
+    CNPJ
+}
+
+enum UserType {
+    PF
+    PJ
+}
+
+enum CollectionStatus {
+    PENDING
+    CONFIRMED
+    REJECTED
+}
+
+' ====================
+' RELACIONAMENTOS
+' ====================
+' Usuário possui um unico endereço (composição - endereço depende do usuário)
+User ||--|| Address : reside_em
+
+' Estação está localizada em um endereço específico (composição)
+RecyclingStation ||--|| Address : localizada_em
+
+' Organização é propriedade de um usuário específico (agregação)
+Organization ||--|| User : pertence_a
+
+' Uma organização gerencia várias estações de reciclagem (composição)
+Organization ||--o{ RecyclingStation : gerencia
+
+' Relacionamento muitos-para-muitos entre estação e material
+RecyclingStation }o--o{ Material : aceita
+
+' Usuário pode realizar várias coletas (associação)
+User ||--o{ GarbageCollection : realiza_coleta
+
+' Estação pode receber várias coletas (associação)
+RecyclingStation ||--o{ GarbageCollection : recebe_coleta
+
+' Funcionário da ONG pode confirmar várias coletas (associação opcional)
+User ||--o{ GarbageCollection : confirma_coleta
+
+' Relacionamento muitos-para-muitos entre coleta e material
+GarbageCollection }o--o{ Material : contém
+
+' Uma coleta pode ter um feedback opcional (associação opcional 0..1)
+GarbageCollection ||--o| GarbageCollectionFeedback : recebe_avaliacao
+@enduml

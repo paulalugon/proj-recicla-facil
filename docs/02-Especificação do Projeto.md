@@ -82,14 +82,14 @@
 | RF-04 | O sistema deve permitir que o usuário visualize instruções específicas de cada ponto de coleta.                        | BAIXA      | Entregável |
 | RF-05 | O sistema deve permitir que o usuário registre uma coleta (materiais, tipos, peso, etc.).                              | ALTA       | Entregável |
 | RF-06 | O sistema deve permitir que o usuário consulte um histórico detalhado de coletas.                                      | ALTA       | Entregável |
-| RF-07 | Funcionários da ONG devem poder gerenciar informações sobre pontos de coleta.                                          | ALTA       | Entregável |
-| RF-08 | Funcionários da ONG devem poder visualizar, confirmar e editar registros de entrega feitos pelos usuários.             | MÉDIA      | Entregável |
+| RF-07 | O sistema deve permitir que o funcionário da ONG gerencie as informações sobre pontos de coleta.                       | ALTA       | Entregável |
+| RF-08 | O sistema deve permitir o funcionário da ONG visualizar, confirmar e editar registros de entrega feitos pelos usuários.| MÉDIA      | Entregável |
 | RF-09 | O sistema deve calcular e atribuir pontos ao usuário com base na confirmação da ONG.                                   | ALTA       | Entregável |
 | RF-10 | O sistema deve exibir um ranking geral de usuários.                                                                    | MÉDIA      | Entregável |
 | RF-11 | O sistema deve fornecer um painel de controle com estatísticas para ONGs.                                              | ALTA       | Entregável |
 | RF-12 | O sistema deve disponibilizar conteúdo educativo sobre reciclagem.                                                     | BAIXA      | Entregável |
-| RF-13 | O usuário deve poder enviar feedback sobre coletas ou pontos de coleta.                                                | BAIXA      | Desejável  |
-| RF-14 | Funcionários da ONG devem poder visualizar e responder feedbacks.                                                      | BAIXA      | Desejável  |
+| RF-13 | O sistema deve permitir que o usuário envie feedback sobre coletas ou pontos de coleta.                                | BAIXA      | Desejável  |
+| RF-14 | O sistema deve permitir o funcionário da ONG visualizar e responder feedbacks.                                         | BAIXA      | Desejável  |
 
 ---
 

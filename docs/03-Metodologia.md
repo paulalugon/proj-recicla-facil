@@ -1,77 +1,74 @@
-
 # Metodologia
 
-<span style="color:red">Pré-requisitos: <a href="02-Especificação do Projeto.md"> Documentação de Especificação</a></span>
+A metodologia adotada pela equipe é abrangente e envolve uma variedade de práticas e ferramentas que auxiliam em diferentes aspectos do trabalho, como a realização de tarefas, a manutenção de ~~processos~~, a correção de possíveis erros, a organização do fluxo de atividades e a comunicação entre os membros.
 
-Descreva aqui a metodologia de trabalho do grupo para atacar o problema. Definições sobre os ambiente de trabalho utilizados pela  equipe para desenvolver o projeto. Abrange a relação de ambientes utilizados, a estrutura para gestão do código fonte, além da definição do processo e ferramenta através dos quais a equipe se organiza (Gestão de Times).
+A definição clara de papéis e responsabilidades contribui para a eficiência do time, permitindo que cada integrante compreenda suas funções e entregas esperadas. Além disso, o suporte oferecido durante as reuniões, que funcionam como momentos de alinhamento e troca de informações, potencializa a aplicação do Scrum, tornando o processo mais ágil, dinâmico e colaborativo. Essas práticas não apenas otimizam o trabalho em equipe, mas também fortalecem a transparência e o acompanhamento contínuo das etapas do projeto, promovendo um ciclo de melhoria constante.
 
-## Controle de Versão
+---
 
-A ferramenta de controle de versão adotada no projeto foi o
-[Git](https://git-scm.com/), sendo que o [Github](https://github.com)
-foi utilizado para hospedagem do repositório.
+## Ambientes de Trabalho
 
-O projeto segue a seguinte convenção para o nome de branches:
+| Ambiente                     | Plataforma                                   |
+|------------------------------|---------------------------------------------|
+| Repositório de Código-Fonte  | GitHub                                       |
+| Documentos adicionais do projeto      | Google Drive                                 |
+| Projeto de Interface e Wireframes | Figma                                |
+| Gerenciamento do Projeto     | GitHub Projects                              |
+| Comunicação e Reuniões       | Microsoft Teams, WhatsApp, E-mail            |
 
-- `main`: versão estável já testada do software
-- `unstable`: versão já testada do software, porém instável
-- `testing`: versão em testes do software
-- `dev`: versão de desenvolvimento do software
-
-Quanto à gerência de issues, o projeto adota a seguinte convenção para
-etiquetas:
-
-- `documentation`: melhorias ou acréscimos à documentação
-- `bug`: uma funcionalidade encontra-se com problemas
-- `enhancement`: uma funcionalidade precisa ser melhorada
-- `feature`: uma nova funcionalidade precisa ser introduzida
-
-Discuta como a configuração do projeto foi feita na ferramenta de versionamento escolhida. Exponha como a gerência de tags, merges, commits e branchs é realizada. Discuta como a gerência de issues foi realizada.
-
-> **Links Úteis**:
-> - [Tutorial GitHub](https://guides.github.com/activities/hello-world/)
-> - [Git e Github](https://www.youtube.com/playlist?list=PLHz_AreHm4dm7ZULPAmadvNhH6vk9oNZA)
->  - [Comparando fluxos de trabalho](https://www.atlassian.com/br/git/tutorials/comparing-workflows)
-> - [Understanding the GitHub flow](https://guides.github.com/introduction/flow/)
-> - [The gitflow workflow - in less than 5 mins](https://www.youtube.com/watch?v=1SXpE08hvGs)
+---
 
 ## Gerenciamento de Projeto
 
 ### Divisão de Papéis
 
-Apresente a divisão de papéis entre os membros do grupo.
+| Papel               | Integrantes                                  |
+|---------------------|---------------------------------------------|
+| Scrum Master        | Marco                                       |
+| Product Owner       | Paula                                       |
+| Equipe de Design    | Marco, Paula, Mikaella, Alice, Juliana, Igor |
+| Equipe de Desenvolvimento | Marco, Paula, Mikaella, Alice, Juliana, Igor |
 
-> **Links Úteis**:
-> - [11 Passos Essenciais para Implantar Scrum no seu 
-> Projeto](https://mindmaster.com.br/scrum-11-passos/)
-> - [Scrum em 9 minutos](https://www.youtube.com/watch?v=XfvQWnRgxG0)
+---
 
-### Processo
+## Processo
 
-Coloque  informações sobre detalhes da implementação do Scrum seguido pelo grupo. O grupo poderá fazer uso de ferramentas on-line para acompanhar o andamento do projeto, a execução das tarefas e o status de desenvolvimento da solução.
- 
-> **Links Úteis**:
-> - [Project management, made simple](https://github.com/features/project-management/)
-> - [Sobre quadros de projeto](https://docs.github.com/pt/github/managing-your-work-on-github/about-project-boards)
-> - [Como criar Backlogs no Github](https://www.youtube.com/watch?v=RXEy6CFu9Hk)
-> - [Tutorial Slack](https://slack.com/intl/en-br/)
+O processo de desenvolvimento adotado pelo grupo segue uma organização cuidadosa e estruturada, que busca otimizar a comunicação, o acompanhamento de tarefas e a colaboração entre os membros. Para isso, a equipe utiliza a própria plataforma do GitHub, que além de hospedar o repositório do projeto, serve como ferramenta central para a gestão do fluxo de trabalho.
 
-### Ferramentas
+Dentro do GitHub, a funcionalidade de **Projects** é amplamente explorada para monitorar o progresso das atividades, proporcionando uma visão clara e objetiva do estado de cada tarefa. O fluxo de trabalho se organiza em diferentes estágios, representados por colunas que orientam a equipe no acompanhamento das demandas:
 
-As ferramentas empregadas no projeto são:
 
-- Editor de código.
-- Ferramentas de comunicação
-- Ferramentas de desenho de tela (_wireframing_)
+- **Product Backlog**: Esta coluna concentra as tarefas que ainda estão na fase de rascunho, ainda precisam ser lapidadas e melhor descritas e pensadas.
+- **ToDo**: Esta coluna concentra todas as tarefas que ainda não foram iniciadas, onde são listadas as atividades que serão abordadas futuramente.
+- **In Progress**: Aqui são registradas as tarefas que estão em andamento, permitindo que todos acompanhem o que está sendo trabalhado no momento, promovendo transparência e alinhamento entre os integrantes.
+- **Review**: Assim que uma tarefa é concluída, ela é movida para esta etapa, onde o grupo se reúne para revisar o trabalho realizado. Esse processo colaborativo de revisão garante a qualidade das entregas e a aplicação das melhores práticas.
+- **Done**: Após a revisão e validação do time, a tarefa é considerada finalizada e movida para esta coluna, consolidando seu encerramento no ciclo de desenvolvimento.
 
-O editor de código foi escolhido porque ele possui uma integração com o
-sistema de versão. As ferramentas de comunicação utilizadas possuem
-integração semelhante e por isso foram selecionadas. Por fim, para criar
-diagramas utilizamos essa ferramenta por melhor captar as
-necessidades da nossa solução.
+Esse fluxo estruturado permite não apenas o controle claro do progresso do projeto, mas também facilita a comunicação e a coordenação entre os membros, assegurando que todos estejam alinhados e cientes do estágio em que cada atividade se encontra.
 
-Liste quais ferramentas foram empregadas no desenvolvimento do projeto, justificando a escolha delas, sempre que possível.
- 
-> **Possíveis Ferramentas que auxiliarão no gerenciamento**: 
-> - [Slack](https://slack.com/)
-> - [Github](https://github.com/)
+---
+
+## Etiquetas
+
+As tarefas também são classificadas de acordo com a natureza da atividade, seguindo as classificações abaixo:
+
+- **Documentation**: Processo de documentação adicional ou necessário.
+- **Waiting**: Esperando alguma coisa.
+- **Future ideas**: ideias futuras ou melhorias que possam se julgar necessárias.
+- **Tests**: Em fase de testes.
+- **Development**: Em desenvolvimento.
+- **Bug**: Algum problema identificado.
+
+---
+
+## Ferramentas
+
+A equipe adota um conjunto de ferramentas que contribuem para a eficiência do projeto, abrangendo desde a implementação do código até a comunicação visual e a gestão de versionamento. As principais ferramentas utilizadas são:
+
+- **Visual Studio Code (VSCode)**: Editor de código leve e versátil, amplamente utilizado pela equipe devido à sua facilidade de uso, grande oferta de extensões e integração nativa com o GitHub.
+- **Git e GitHub**: Git é a ferramenta de controle de versão adotada para o gerenciamento do código, enquanto o GitHub serve como a plataforma de hospedagem do repositório, possibilitando a colaboração entre os desenvolvedores e o controle das versões do projeto.
+- **Figma**: Ferramenta de design colaborativo utilizada para a criação de protótipos, fluxos visuais e wireframes, facilitando a comunicação de ideias e a visualização do produto final.
+
+A combinação dessas ferramentas proporciona um ambiente de desenvolvimento robusto, colaborativo e eficiente, permitindo que a equipe mantenha um fluxo de trabalho organizado e alinhado com boas práticas de desenvolvimento ágil.
+
+---

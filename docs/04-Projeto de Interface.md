@@ -27,6 +27,8 @@ As referências abaixo irão auxiliá-lo na geração do artefato “Diagramas d
 Os wireframes são protótipos utilizados no design de interfaces para representar a estrutura de um site e o relacionamento entre suas páginas. Eles funcionam como ilustrações do layout e da disposição dos elementos essenciais da interface.
 
 Nesta seção, é FUNDAMENTAL indicar, para cada tela/wireframe proposto, quais requisitos do projeto estão sendo contemplados por aquela tela.
+
+![Tela de Cadastro - Pessoa Física](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-2-e2-projeto-int-t4-ads-2025-2-recicla-facil/blob/RFUpdate/docs/wireframes/1_tela_cadastro_pessoa_fisica.png)
  
 > **Links Úteis**:
 > - [Protótipos vs Wireframes](https://www.nngroup.com/videos/prototypes-vs-wireframes-ux-projects/)

@@ -1,71 +1,85 @@
 # Plano de Testes de Usabilidade
 
-Os testes de usabilidade permitem avaliar a qualidade da interface com o usuário da aplicação interativa.
+Os testes de usabilidade permitirão avaliar a qualidade da interface da aplicação interativa do ponto de vista do usuário.
 
-Um plano de teste de usabilidade deverá conter: 
+## Definição do objetivo
 
-## Definição do(s) objetivo(s)
+Os testes de usabilidade têm como objetivo avaliar o funcionamento da aplicação a partir da perspectiva do usuário, verificando como ele interage com o sistema para realizar as tarefas propostas. Durante os testes, serão observadas possíveis dificuldades enfrentadas pelo usuário nos seguintes aspectos:
 
-Antes de iniciar os testes, é essencial definir o que se deseja avaliar na usabilidade do sistema. 
-Alguns exemplos de objetivos são:
-- Verificar se os usuários conseguem concluir tarefas essenciais sem dificuldades.
-- Identificar barreiras na navegação e interação com o sistema.
-- Avaliar a eficiência e a satisfação do usuário ao utilizar a interface.
-- Testar a acessibilidade para diferentes perfis de usuários.
+\- Navegação entre as páginas
+
+\- Uso do sistema de buscas
+
+\- Preenchimento e utilização dos formulários
+
+\- Redirecionamento e funcionamento dos links
+
+\- Uso do sistema de pontos
 
 ## Seleção dos participantes
 
-Para garantir que o teste reflita o uso real do sistema, escolha participantes representativos do público-alvo.
+Os participantes deverão ter os seguintes perfis:
 
-**Critérios para selecionar participantes:**
-- Perfis variados (experientes e iniciantes no sistema).
-- Diferentes níveis de familiaridade com tecnologia.
-- Pessoas com necessidades especiais (se aplicável).
+- **Pessoa física ou jurídica:** usuários que desejam fazer descarte correto de resíduos e buscam informação e acesso aos pontos de coleta.  
+- **Funcionário da ONG:** parceiros que procuram otimizar a coleta e aumentar o volume de materiais recebidos.
 
-**Quantidade recomendada:**
-Mínimo: 5 participantes.
-Ideal: Entre 8 e 12 para maior diversidade.
+## Procedimentos
+
+Os testes serão aplicados remotamente, com o apoio de plataformas como Microsoft Teams, que permitirão tanto a mediação quanto a gravação das sessões. Um moderador acompanhará os participantes, oferecendo orientações iniciais e monitorando suas interações com a aplicação, registrando em tempo real eventuais obstáculos e impressões compartilhadas.
+
+**Etapas:**
+
+1. **Introdução das atividades:** cada usuário receberá um conjunto de ações a serem realizadas, alinhadas a seu perfil de uso (pessoa física ou jurídica; funcionário da ONG)  
+2. **Desenvolvimento das atividades:** os participantes executarão as tarefas enquanto o moderador observa, intervindo apenas quando surgirem dúvidas que impeçam o andamento do processo.  
+3. **Monitoramento e coleta de dados:** ao longo da atividade, o moderador acompanhará atentamente a experiência do usuário, com foco em identificar dificuldades, falhas e comentários que possam surgir de maneira espontânea.
 
 ## Definição de cenários de teste
 
-Os cenários representam tarefas reais que os usuários executam no sistema. Neste projeto, cada grupo deverá definir, no mínimo, **CINCO cenários para a aplicação** e cada cenário deve incluir:
+Tarefas a serem realizadas por **pessoa física ou jurídica**
 
-- Objetivo: O que será avaliado.
-- Contexto: A situação que leva o usuário a interagir com o sistema.
-- Tarefa: A ação que o usuário deve realizar.
-- Critério de sucesso: Como determinar se a tarefa foi concluída corretamente.
+| Número |  Descrição da tarefa | RF relacionado |
+| :---: | ----- | ----- |
+| 01 | O usuário pessoa física ou jurídica deve conseguir se cadastrar. | RF-01 |
+| 02 | O usuário deve poder fazer login e logout. | RF-02 |
+| 03 | O usuário deve poder visualizar e localizar pontos de coleta próximos, em lista ordenada e com filtros. | RF-03 |
+| 04 | O usuário deve poder visualizar instruções específicas de cada ponto de coleta. | RF-04 |
+| 05 | O sistema deve permitir que o usuário registre uma coleta (materiais, tipos, peso, etc.). | RF-05 |
+| 06 | O usuário deve poder consultar um histórico detalhado de coletas. | RF-06 |
+| 07 | O usuário deve receber pontos com base na confirmação da ONG e aparecer no ranking geral de usuários. | RF-09; RF-10 |
+| 08 | O usuário deve poder visualizar conteúdo educativo sobre reciclagem. | RF-12 |
+| 09 | O usuário deve poder enviar feedback sobre coletas e pontos de coleta. | RF-13 |
 
-**Exemplo: Cenário 1**
+Tarefas a serem realizadas por **funcionário da ONG**
 
-**Objetivo:** Avaliar a facilidade e eficiência do usuário em pesquisar, adicionar um produto ao carrinho e finalizar a compra sem dificuldades.
+| Número | Descrição da tarefa | RF relacionado |
+| :---: | ----- | ----- |
+| 01 | O usuário funcionário da ONG deve conseguir se cadastrar. | RF-01 |
+| 02 | O usuário deve poder fazer login e logout. | RF-02 |
+| 03 | O sistema deve permitir que o usuário registre uma coleta (materiais, tipos, peso, etc.). | RF-05 |
+| 04 | O usuário deve poder consultar um histórico detalhado de coletas. | RF-06 |
+| 05 | O funcionário da ONG deve poder gerenciar as informações sobre pontos de coleta. | RF-07 |
+| 06 | O funcionário da ONG deve poder visualizar, confirmar e editar registros de entrega feitos pelos usuários. | RF-08 |
+| 07 | Com base na confirmação da ONG sobre a entrega de materiais, o sistema deve calcular e atribuir pontos ao usuário. | RF-09 |
+| 08 | O funcionário da ONG deve conseguir visualizar um painel de controle com estatísticas. | RF-11 |
+| 09 | O usuário deve poder visualizar conteúdo educativo sobre reciclagem. | RF-12 |
+| 10 | O funcionário da ONG deve poder visualizar e responder feedbacks. | RF-14 |
 
-**Contexto:** O usuário deseja comprar um notebook para uso pessoal. Para isso, ele deverá entrar no site www.compras.com.br para buscar opções disponíveis, comparar preços, adicionar o produto ao carrinho e finalizar a compra com pagamento via cartão de crédito.
+## Escala de avaliação
 
-**Tarefa(s):** 
-- Acessar o site e localizar a barra de pesquisa.
-- Pesquisar por "notebook" e utilizar os filtros para refinar a busca (exemplo: marca, preço, processador).
-- Escolher um dos notebooks listados e acessar a página do produto.
-- Adicionar o produto ao carrinho.
-- Finalizar a compra, preenchendo os dados de pagamento e endereço de entrega.
-- Confirmar a transação e verificar a tela de pedido concluído.
+| Escala | Discriminação |
+| :---- | :---- |
+| Nível 0:  | Não é, necessariamente, um problema de usabilidade. |
+| Nível 1: | Problema estético sem urgência para ser resolvido. Corrigido caso haja tempo. |
+| Nível 2: | Pequeno problema com baixa prioridade para ser resolvido. |
+| Nível 3: | Problema com alta prioridade para correção. |
+| Nível 4: | Usabilidade completamente comprometida. Prioridade máxima de correção. Liberação do produto somente mediante correção. |
 
-**Critério(s) de Sucesso(s):**
-- O usuário consegue encontrar e filtrar os produtos sem dificuldades.
-- O produto é adicionado ao carrinho corretamente.
-- O usuário consegue preencher as informações de pagamento e entrega sem erros.
-- A compra é finalizada com sucesso, e o usuário visualiza a confirmação do pedido.
-- Todo o processo ocorre em menos de 5 minutos, sem necessidade de assistência.
+## Recursos necessários
 
-## Métodos de coleta de dados
+- **Presença de um Moderador:** responsável por conduzir os testes, orientar os participantes e registrar observações relevantes.  
+- **Ferramenta de Videoconferência:** utilização de plataformas como Microsoft Teams para condução dos testes remotamente.  
+- **Registro em Vídeo:** gravação das sessões para possibilitar uma análise detalhada posterior.
 
-Os dados coletados devem ajudar a entender a experiência dos usuários e os dados podem ser coletados por observação direta incluindo métricas quantitativas (quantidade de cliques, número de erros, tempo gasto para cada tarefa etc.), métricas qualitativas (dificuldades, comentários etc.) e questionários pós-teste (A interface foi fácil de entender? Você encontrou dificuldades em alguma etapa? O que poderia ser melhorado?)
+## Resultados
 
-Para cada voluntário do teste, é fundamental coletar e apresentar todos os dados/métricas previamente definidos, mas não se esqueça: atendendo à LGPD (Lei Geral de Proteção de Dados), nenhum dado sensível, que permita identificar o voluntário, deverá ser apresentado).
-
-As referências abaixo irão auxiliá-lo na geração do artefato "Plano de Testes de Usabilidade".
-
-> **Links Úteis**:
-> - [Teste De Usabilidade: O Que É e Como Fazer Passo a Passo (neilpatel.com)](https://neilpatel.com/br/blog/teste-de-usabilidade/)
-> - [Teste de usabilidade: tudo o que você precisa saber! | by Jon Vieira | Aela.io | Medium](https://medium.com/aela/teste-de-usabilidade-o-que-voc%C3%AA-precisa-saber-39a36343d9a6/)
-> - [Planejando testes de usabilidade: o que (e o que não) fazer | iMasters](https://imasters.com.br/design-ux/planejando-testes-de-usabilidade-o-que-e-o-que-nao-fazer/)
-> - [Ferramentas de Testes de Usabilidade](https://www.usability.gov/how-to-and-tools/resources/templates.html)
+As informações obtidas ao longo dos testes serão examinadas com o objetivo de reconhecer tendências de uso, obstáculos recorrentes e oportunidades de aprimoramento. A análise se concentrará em aspectos como usabilidade, facilidade de navegação, compreensão das informações apresentadas e desempenho das funcionalidades. Com base nas métricas de avaliação observadas, serão sugeridas melhorias na interface e nos recursos da aplicação.  

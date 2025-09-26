@@ -76,14 +76,14 @@
 
 | ID    | Descrição do Requisito                                                                                                 | Prioridade | Escopo     |
 | ----- | ---------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- |
-| RF-01 | O sistema deve permitir o cadastro de usuários (Pessoa Física, Pessoa Jurídica, Funcionários de ONG).                  | ALTA       | Entregável |
+| RF-01 | O sistema deve permitir o cadastro de usuários (Pessoa Física, Pessoa Jurídica)                                        | ALTA       | Entregável |
 | RF-02 | O sistema deve permitir que o usuário faça login e logout.                                                             | ALTA       | Entregável |
 | RF-03 | O sistema deve permitir que o usuário visualize e localize pontos de coleta próximos, em lista ordenada e com filtros. | ALTA       | Entregável |
 | RF-04 | O sistema deve permitir que o usuário visualize instruções específicas de cada ponto de coleta.                        | BAIXA      | Entregável |
 | RF-05 | O sistema deve permitir que o usuário registre uma coleta (materiais, tipos, peso, etc.).                              | ALTA       | Entregável |
 | RF-06 | O sistema deve permitir que o usuário consulte um histórico detalhado de coletas.                                      | ALTA       | Entregável |
 | RF-07 | O sistema deve permitir que o funcionário da ONG gerencie as informações sobre pontos de coleta.                       | ALTA       | Entregável |
-| RF-08 | O sistema deve permitir o funcionário da ONG visualizar, confirmar e editar registros de entrega feitos pelos usuários.| MÉDIA      | Entregável |
+| RF-08 | O sistema deve permitir o funcionário da ONG visualizar, confirmar e rejeitar registros de entrega feitos pelos usuários.| MÉDIA      | Entregável |
 | RF-09 | O sistema deve calcular e atribuir pontos ao usuário com base na confirmação da ONG.                                   | ALTA       | Entregável |
 | RF-10 | O sistema deve exibir um ranking geral de usuários.                                                                    | MÉDIA      | Entregável |
 | RF-11 | O sistema deve fornecer um painel de controle com estatísticas para ONGs.                                              | ALTA       | Entregável |

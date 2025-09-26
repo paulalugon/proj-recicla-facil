@@ -1,6 +1,6 @@
 # Metodologia
 
-A metodologia adotada pela equipe é abrangente e envolve uma variedade de práticas e ferramentas que auxiliam em diferentes aspectos do trabalho, como a realização de tarefas, a manutenção de ~~processos~~, a correção de possíveis erros, a organização do fluxo de atividades e a comunicação entre os membros.
+A metodologia adotada pela equipe é abrangente e envolve uma variedade de práticas e ferramentas que auxiliam em diferentes aspectos do trabalho, como a realização de tarefas, a manutenção de processos, a correção de possíveis erros, a organização do fluxo de atividades e a comunicação entre os membros.
 
 A definição clara de papéis e responsabilidades contribui para a eficiência do time, permitindo que cada integrante compreenda suas funções e entregas esperadas. Além disso, o suporte oferecido durante as reuniões, que funcionam como momentos de alinhamento e troca de informações, potencializa a aplicação do Scrum, tornando o processo mais ágil, dinâmico e colaborativo. Essas práticas não apenas otimizam o trabalho em equipe, mas também fortalecem a transparência e o acompanhamento contínuo das etapas do projeto, promovendo um ciclo de melhoria constante.
 
@@ -65,7 +65,7 @@ As tarefas também são classificadas de acordo com a natureza da atividade, seg
 
 A equipe adota um conjunto de ferramentas que contribuem para a eficiência do projeto, abrangendo desde a implementação do código até a comunicação visual e a gestão de versionamento. As principais ferramentas utilizadas são:
 
-- **Visual Studio Code (VSCode)**: Editor de código leve e versátil, amplamente utilizado pela equipe devido à sua facilidade de uso, grande oferta de extensões e integração nativa com o GitHub.
+- **Microsoft Visual Studio.**: Editor de código leve e versátil, amplamente utilizado pela equipe devido à sua facilidade de uso, grande oferta de extensões e integração nativa com o GitHub.
 - **Git e GitHub**: Git é a ferramenta de controle de versão adotada para o gerenciamento do código, enquanto o GitHub serve como a plataforma de hospedagem do repositório, possibilitando a colaboração entre os desenvolvedores e o controle das versões do projeto.
 - **Figma**: Ferramenta de design colaborativo utilizada para a criação de protótipos, fluxos visuais e wireframes, facilitando a comunicação de ideias e a visualização do produto final.
 

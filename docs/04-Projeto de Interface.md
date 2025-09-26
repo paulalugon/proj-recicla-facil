@@ -43,16 +43,16 @@ RF-13 O sistema deve permitir que o usuário envie feedback sobre coletas ou pon
 
 ### Tela de Ranking. 
 RF-10 O sistema deve exibir um ranking geral de usuários.
-![Ranking](docs/wireframes/ranking_usuarios.png)
+![Ranking](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-2-e2-projeto-int-t4-ads-2025-2-recicla-facil/blob/WireramesUpdate/docs/wireframes/ranking_usuarios.png)
 
 ### Tela de Cadastro - Pessoa Física e Pessoa Jurídica. 
 RF-01 O sistema deve permitir o cadastro de usuários (Pessoa Física, Pessoa Jurídica).
-![Tela de Cadastro](docs/wireframes/tela_cadastro_PF_PJ.png)
+![Tela de Cadastro](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-2-e2-projeto-int-t4-ads-2025-2-recicla-facil/blob/WireramesUpdate/docs/wireframes/tela_cadastro_PF_PJ.png)
 
 ### Tela Inicial do Usuário. 
 RF-06 O sistema deve permitir que o usuário consulte um histórico detalhado de coletas.  
 RF-12 O sistema deve disponibilizar conteúdo educativo sobre reciclagem.
-!![Tela Inicial Usuario](docs/wireframes/tela_inicial_usuario.png)
+!![Tela Inicial Usuario](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-2-e2-projeto-int-t4-ads-2025-2-recicla-facil/blob/WireramesUpdate/docs/wireframes/tela_inicial_usuario.png)
 
 > **Links Úteis**:
 > - [Figma](https://www.figma.com/design/zoHtS2bHW7Gf3txYJHivyz/Recicla-F%C3%A1cil?node-id=16-94&p=f&t=A5Z60T8pQVvgdOUy-0)

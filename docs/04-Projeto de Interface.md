@@ -22,7 +22,13 @@ As referências abaixo irão auxiliá-lo na geração do artefato “Diagramas d
 
 ## Wireframes
 
-![Exemplo de Wireframe](img/wireframe-example.png)
+![Login Pessoa Física/Jurídica](img/wireframes/tela_login_PF_PJ.png)
+
+![Pontos Cadastrados | Adicionar Ponto | Editar Ponto](img/wireframes/tela_pontos_adicionar_editar_coletas_ONG.png)
+
+![Revisão de Coleta](img/wireframes/tela_revisao_ONG.png)
+
+![Busca de pontos | Registro de COleta | Feedback](img/wireframes/telas_buscar_registrar_feedback_coletas.png)
 
 Os wireframes são protótipos utilizados no design de interfaces para representar a estrutura de um site e o relacionamento entre suas páginas. Eles funcionam como ilustrações do layout e da disposição dos elementos essenciais da interface.
 

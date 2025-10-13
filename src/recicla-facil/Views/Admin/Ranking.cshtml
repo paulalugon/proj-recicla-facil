@@ -1,0 +1,70 @@
+@model IEnumerable<User>
+@{
+    ViewData["Title"] = "Ranking";
+}
+
+<div class="text-center mb-4">
+    <h2><i class="bi bi-trophy text-warning"></i> Ranking de Recicladores</h2>
+    <p class="lead">Top 100 usuários com mais pontos</p>
+</div>
+
+@if (Model.Any())
+{
+    <div class="table-responsive shadow-lg">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th><i class="bi bi-award"></i> Posição</th>
+                    <th><i class="bi bi-person"></i> Nome</th>
+                    <th><i class="bi bi-star-fill"></i> Pontos</th>
+                    <th><i class="bi bi-tag"></i> Tipo</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    var position = 1;
+                }
+                @foreach (var user in Model)
+                {
+                    <tr class="@(position <= 3 ? "table-warning" : "")">
+                        <td>
+                            @if (position == 1)
+                            {
+                                <span class="ranking-gold">🥇</span>
+                            }
+                            else if (position == 2)
+                            {
+                                <span class="ranking-silver">🥈</span>
+                            }
+                            else if (position == 3)
+                            {
+                                <span class="ranking-bronze">🥉</span>
+                            }
+                            else
+                            {
+                                <strong>@position°</strong>
+                            }
+                        </td>
+                        <td><strong>@user.Name</strong></td>
+                        <td><span class="badge bg-success">@user.Points pontos</span></td>
+                        <td>
+                            @if (user.UserType == "PF")
+                            {
+                                <span class="badge bg-info">Pessoa Física</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-primary">Pessoa Jurídica</span>
+                            }
+                        </td>
+                    </tr>
+                    position++;
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <div class="alert alert-info"><i class="bi bi-info-circle"></i> Ainda não há usuários no ranking.</div>
+}

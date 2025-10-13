@@ -1,0 +1,87 @@
+@model GarbageCollection
+@{
+    ViewData["Title"] = "Detalhes da Coleta";
+}
+
+<div class="card shadow-lg">
+    <div class="card-header">
+        <h3><i class="bi bi-clipboard-check"></i> Detalhes da Coleta</h3>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <h5><i class="bi bi-info-circle"></i> Informações</h5>
+                <p>
+                    <strong>Usuário:</strong> @Model.User.Name<br>
+                    <strong>Ponto de Coleta:</strong> @Model.RecyclingStation.Name<br>
+                    <strong>Data:</strong> @Model.Date.ToString("dd/MM/yyyy")<br>
+                    <strong>Status:</strong> 
+                    @if (Model.Status == "PENDING")
+                    {
+                        <span class="badge bg-warning">Pendente</span>
+                    }
+                    else if (Model.Status == "CONFIRMED")
+                    {
+                        <span class="badge bg-success">Confirmada</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">Rejeitada</span>
+                    }
+                    <br>
+                    <strong>Pontos:</strong> <span class="text-success">@Model.Points pts</span>
+                </p>
+                @if (!string.IsNullOrEmpty(Model.Note))
+                {
+                    <p><strong>Observação:</strong> @Model.Note</p>
+                }
+            </div>
+            <div class="col-md-6">
+                <h6>Endereço do Ponto:</h6>
+                <p>
+                    @Model.RecyclingStation.Address.Street, @Model.RecyclingStation.Address.Number<br>
+                    @Model.RecyclingStation.Address.Neighborhood<br>
+                    @Model.RecyclingStation.Address.City - @Model.RecyclingStation.Address.State
+                </p>
+            </div>
+        </div>
+        <h6 class="mt-3">Materiais Entregues:</h6>
+        @if (Model.Materials != null && Model.Materials.Any())
+        {
+            <table class="table table-sm table-striped">
+                <thead>
+                    <tr>
+                        <th>Material</th>
+                        <th>Peso (kg)</th>
+                        <th>Pontos</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var mat in Model.Materials)
+                    {
+                        <tr>
+                            <td>@mat.Material.Name</td>
+                            <td>@mat.WeightKg kg</td>
+                            <td><span class="badge bg-success">@mat.Points pts</span></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        @if (Model.Status != "PENDING" && Model.ConfirmationDate != null)
+        {
+            <hr>
+            <h6>Confirmação:</h6>
+            <p>
+                <strong>Data:</strong> @Model.ConfirmationDate?.ToString("dd/MM/yyyy HH:mm")<br>
+                @if (!string.IsNullOrEmpty(Model.ConfirmationNote))
+                {
+                    <strong>Observação da ONG:</strong> @Model.ConfirmationNote
+                }
+            </p>
+        }
+        <a href="@Url.Action("MyCollections", "Collection")" class="btn btn-secondary mt-3">
+            <i class="bi bi-arrow-left"></i> Voltar
+        </a>
+    </div>
+</div>

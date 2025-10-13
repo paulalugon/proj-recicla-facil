@@ -1,0 +1,70 @@
+@{
+    ViewData["Title"] = "Painel da ONG";
+}
+
+<h2><i class="bi bi-speedometer2 text-info"></i> Painel da ONG</h2>
+
+<div class="row mt-4">
+    <div class="col-md-3 mb-3">
+        <div class="card bg-primary text-white stats-card">
+            <div class="card-body">
+                <h5><i class="bi bi-geo-alt"></i> Pontos de Coleta</h5>
+                <h2 class="display-4">@ViewBag.Stations</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card bg-warning text-white stats-card">
+            <div class="card-body">
+                <h5><i class="bi bi-clock"></i> Coletas Pendentes</h5>
+                <h2 class="display-4">@ViewBag.PendingCollections</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card bg-success text-white stats-card">
+            <div class="card-body">
+                <h5><i class="bi bi-check-circle"></i> Total de Coletas</h5>
+                <h2 class="display-4">@ViewBag.TotalCollections</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card bg-info text-white stats-card">
+            <div class="card-body">
+                <h5><i class="bi bi-box"></i> Peso Total (kg)</h5>
+                <h2 class="display-4">@ViewBag.TotalWeight.ToString("N0")</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-geo-alt text-primary" style="font-size: 3rem;"></i>
+                <h5 class="card-title mt-3">Gerenciar Pontos</h5>
+                <p class="card-text">Adicione, edite ou remova pontos de coleta</p>
+                <a href="@Url.Action("Index", "Station")" class="btn btn-primary me-2">
+                    <i class="bi bi-list"></i> Ver Pontos
+                </a>
+                <a href="@Url.Action("Create", "Station")" class="btn btn-success">
+                    <i class="bi bi-plus-circle"></i> Novo Ponto
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-clipboard-check text-warning" style="font-size: 3rem;"></i>
+                <h5 class="card-title mt-3">Coletas Pendentes</h5>
+                <p class="card-text">Confirme ou rejeite entregas dos usuários</p>
+                <a href="@Url.Action("PendingCollections", "Admin")" class="btn btn-warning">
+                    <i class="bi bi-eye"></i> Ver Pendentes (@ViewBag.PendingCollections)
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

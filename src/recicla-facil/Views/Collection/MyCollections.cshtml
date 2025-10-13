@@ -1,0 +1,74 @@
+@model IEnumerable<GarbageCollection>
+@{
+    ViewData["Title"] = "Minhas Coletas";
+}
+
+<h2><i class="bi bi-clipboard-check text-primary"></i> Minhas Coletas</h2>
+
+@if (Model.Any())
+{
+    <div class="table-responsive shadow-sm">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th><i class="bi bi-calendar"></i> Data</th>
+                    <th><i class="bi bi-geo-alt"></i> Ponto de Coleta</th>
+                    <th><i class="bi bi-check-circle"></i> Status</th>
+                    <th><i class="bi bi-star"></i> Pontos</th>
+                    <th><i class="bi bi-gear"></i> Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var collection in Model)
+                {
+                    <tr>
+                        <td>@collection.Date.ToString("dd/MM/yyyy")</td>
+                        <td>@collection.RecyclingStation.Name</td>
+                        <td>
+                            @if (collection.Status == "PENDING")
+                            {
+                                <span class="badge bg-warning"><i class="bi bi-clock"></i> Pendente</span>
+                            }
+                            else if (collection.Status == "CONFIRMED")
+                            {
+                                <span class="badge bg-success"><i class="bi bi-check-circle"></i> Confirmada</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger"><i class="bi bi-x-circle"></i> Rejeitada</span>
+                            }
+                        </td>
+                        <td>
+                            @if (collection.Status == "CONFIRMED")
+                            {
+                                <strong class="text-success">@collection.Points pts</strong>
+                            }
+                            else
+                            {
+                                <span class="text-muted">@collection.Points pts</span>
+                            }
+                        </td>
+                        <td>
+                            <a href="@Url.Action("Details", "Collection", new { id = collection.Id })" class="btn btn-sm btn-info">
+                                <i class="bi bi-eye"></i> Detalhes
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <div class="card shadow-sm">
+        <div class="card-body text-center p-5">
+            <i class="bi bi-inbox" style="font-size: 4rem; color: #ccc;"></i>
+            <h4 class="mt-3">Nenhuma coleta registrada</h4>
+            <p class="text-muted">Encontre um ponto de coleta e comece a reciclar!</p>
+            <a href="@Url.Action("Index", "Station")" class="btn btn-success">
+                <i class="bi bi-search"></i> Buscar Pontos de Coleta
+            </a>
+        </div>
+    </div>
+}

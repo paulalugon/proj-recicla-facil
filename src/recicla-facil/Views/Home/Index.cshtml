@@ -1,0 +1,165 @@
+@{
+    ViewData["Title"] = "Início";
+}
+
+<div class="hero-section text-center">
+    <h1 class="display-4">♻️ Bem-vindo ao Recicla Fácil!</h1>
+    <p class="lead">Transforme seus resíduos em pontos e ajude o meio ambiente</p>
+</div>
+
+@if (Context.Session.GetInt32("UserId") != null)
+{
+
+    
+    @if (Context.Session.GetString("UserType") != "ONG")
+    {
+        <div class="row mb-4">
+            <div class="col-md-12">
+                <div class="card bg-success text-white stats-card">
+                    <div class="card-body">
+                        <h5>🏆 Seus Pontos</h5>
+                        <h2 class="display-3">@ViewBag.UserPoints</h2>
+                        <p class="mb-0">Continue reciclando e ganhe mais pontos!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        }
+    
+    <div class="row">
+        @if (Context.Session.GetString("UserType") != "ONG")
+    {
+
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="bi bi-geo-alt text-success" style="font-size: 3rem;"></i>
+                    <h5 class="card-title mt-3">Pontos de Coleta</h5>
+                    <p class="card-text">Encontre pontos de coleta próximos a você</p>
+                    <a href="@Url.Action("Index", "Station")" class="btn btn-success">
+                        <i class="bi bi-search"></i> Ver Pontos
+                    </a>
+                </div>
+            </div>
+        </div>
+            }
+        
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="bi bi-clipboard-check text-primary" style="font-size: 3rem;"></i>
+                    <h5 class="card-title mt-3">Minhas Coletas</h5>
+                    <p class="card-text">Consulte seu histórico de reciclagem</p>
+                    <a href="@Url.Action("MyCollections", "Collection")" class="btn btn-primary">
+                        <i class="bi bi-list"></i> Ver Histórico
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="bi bi-trophy text-warning" style="font-size: 3rem;"></i>
+                    <h5 class="card-title mt-3">Ranking</h5>
+                    <p class="card-text">Veja sua posição no ranking geral</p>
+                    <a href="@Url.Action("Ranking", "Admin")" class="btn btn-warning">
+                        <i class="bi bi-star"></i> Ver Ranking
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    @if (Context.Session.GetString("UserType") == "ONG")
+    {
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <div class="card bg-info text-white">
+                    <div class="card-body text-center">
+                        <h4><i class="bi bi-speedometer2"></i> Painel da ONG</h4>
+                        <p class="mb-3">Gerencie seus pontos de coleta e confirme entregas dos usuários</p>
+                        <a href="@Url.Action("Index", "Admin")" class="btn btn-light btn-lg">
+                            <i class="bi bi-arrow-right"></i> Acessar Painel
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+}
+else
+{
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="bi bi-box-arrow-in-right text-success" style="font-size: 4rem;"></i>
+                    <h5 class="card-title mt-3">Já tem conta?</h5>
+                    <p class="card-text">Faça login para acessar o sistema e começar a reciclar</p>
+                    <a href="@Url.Action("Login", "Auth")" class="btn btn-success btn-lg">
+                        <i class="bi bi-box-arrow-in-right"></i> Entrar
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 mb-3">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="bi bi-person-plus text-primary" style="font-size: 4rem;"></i>
+                    <h5 class="card-title mt-3">Novo por aqui?</h5>
+                    <p class="card-text">Cadastre-se gratuitamente e comece a ganhar pontos</p>
+                    <a href="@Url.Action("Register", "Auth")" class="btn btn-primary btn-lg">
+                        <i class="bi bi-person-plus"></i> Cadastrar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<section class="mt-5">
+    <h3 class="text-center mb-4">
+        <i class="bi bi-info-circle text-success"></i> Como Funciona?
+    </h3>
+    <div class="row">
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center">
+                    <div class="rounded-circle bg-success text-white d-inline-flex align-items-center justify-content-center" style="width: 60px; height: 60px; font-size: 24px; font-weight: bold;">1</div>
+                    <h5 class="mt-3">Cadastre-se</h5>
+                    <p class="text-muted">Crie sua conta gratuita no sistema</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center">
+                    <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center" style="width: 60px; height: 60px; font-size: 24px; font-weight: bold;">2</div>
+                    <h5 class="mt-3">Encontre um Ponto</h5>
+                    <p class="text-muted">Localize pontos de coleta próximos</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center">
+                    <div class="rounded-circle bg-warning text-white d-inline-flex align-items-center justify-content-center" style="width: 60px; height: 60px; font-size: 24px; font-weight: bold;">3</div>
+                    <h5 class="mt-3">Recicle</h5>
+                    <p class="text-muted">Leve seus materiais e registre a coleta</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center">
+                    <div class="rounded-circle bg-info text-white d-inline-flex align-items-center justify-content-center" style="width: 60px; height: 60px; font-size: 24px; font-weight: bold;">4</div>
+                    <h5 class="mt-3">Ganhe Pontos</h5>
+                    <p class="text-muted">Acumule pontos e suba no ranking</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

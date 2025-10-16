@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pontos de Coleta - Recicla Fácil</title>
+    <link rel="stylesheet" href="../assets/css/search.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="https://via.placeholder.com/40x40.png?text=RF" alt="Logo Recicla Fácil">
+                <span>Recicla Fácil</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#">Início</a></li>
+                <li><a href="#">Como Funciona</a></li>
+                <li><a href="#">Pontos de Coleta</a></li>
+                <li><a href="#">Ranking</a></li>
+            </ul>
+            <div class="profile-icon">
+                <img src="https://via.placeholder.com/40x40.png?text=U" alt="Ícone do Perfil">
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1>Pontos de Coleta</h1>
+        <p class="subtitle">Gerencie todos os pontos de coleta cadastrados.</p>
+
+        <div class="search-bar">
+            <input type="text" placeholder="Buscar por endereço, bairro ou nome do ponto...">
+            <i class="fas fa-search search-icon"></i>
+        </div>
+
+        <div class="filters">
+            <div class="filter-group">
+                <span class="filter-label">Materiais:</span>
+                <button class="filter-btn active">Plástico</button>
+                <button class="filter-btn active">Papel</button>
+                <button class="filter-btn active">Vidro</button>
+                <button class="filter-btn active">Metal</button>
+                <button class="filter-btn active">Roupas</button>
+                <button class="filter-btn active">Orgânicos</button>
+                <button class="filter-btn active">Outras</button>
+            </div>
+            <div class="filter-group">
+                <span class="filter-label">Horários:</span>
+                <button class="filter-btn">Aberto Agora</button>
+                <button class="filter-btn">24 Horas</button>
+            </div>
+            <div class="filter-group">
+                <span class="filter-label">Dias:</span>
+                <button class="filter-btn">Segunda</button>
+                <button class="filter-btn">Terça</button>
+                <button class="filter-btn">Quarta</button>
+                <button class="filter-btn">Quinta</button>
+                <button class="filter-btn">Sexta</button>
+                <button class="filter-btn">Sábado</button>
+                <button class="filter-btn">Domingo</button>
+            </div>
+            <div class="filter-group">
+                <span class="filter-label">Distância:</span>
+                <button class="filter-btn">Até 1 Km</button>
+                <button class="filter-btn">Até 5 Km</button>
+                <button class="filter-btn">Até 10 Km</button>
+            </div>
+        </div>
+
+        <div class="collection-points-list">
+            <div class="card">
+                <div class="card-header">
+                    <h2>ONG Maravilha <span class="rating">Avaliação: ⭐ 4.8</span></h2>
+                    <div class="card-buttons">
+                        <button class="btn btn-primary">Registrar Coleta</button>
+                        <button class="btn btn-secondary">Registrar Feedback</button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <p>Rua das Flores, 123 - Centro, São Paulo - SP</p>
+                    <p>Ativo - Telefone: (11) 3456-7890 Horário de Funcionamento: 07:00 - 22:00</p>
+                </div>
+                <div class="card-footer">
+                    <span class="material-tag plastic">Plástico</span>
+                    <span class="material-tag paper">Papel</span>
+                    <span class="material-tag glass">Vidro</span>
+                    <span class="material-tag metal">Metal</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2>ONG América <span class="rating">Avaliação: ⭐ 4.8</span></h2>
+                <div class="card-buttons">
+                     <button class="btn btn-primary" data-modal-target="#coletaModal">Registrar Coleta</button>
+                    <button class="btn btn-secondary" data-modal-target="#feedbackModal">Registrar Feedback</button>
+                </div>
+                </div>
+                <div class="card-body">
+                    <p>Rua das Flores, 123 - Centro, São Paulo - SP</p>
+                    <p>Ativo - Telefone: (11) 3456-7890 Horário de Funcionamento: 07:00 - 22:00</p>
+                </div>
+                <div class="card-footer">
+                    <span class="material-tag plastic">Plástico</span>
+                    <span class="material-tag paper">Papel</span>
+                    <span class="material-tag glass">Vidro</span>
+                    <span class="material-tag metal">Metal</span>
+                </div>
+            </div>
+             <div class="card">
+                <div class="card-header">
+                    <h2>ONG Bahia <span class="rating">Avaliação: ⭐ 4.8</span></h2>
+                    <div class="card-buttons">
+                        <button class="btn btn-primary">Registrar Coleta</button>
+                        <button class="btn btn-secondary">Registrar Feedback</button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <p>Rua das Flores, 123 - Centro, São Paulo - SP</p>
+                    <p>Ativo - Telefone: (11) 3456-7890 Horário de Funcionamento: 07:00 - 22:00</p>
+                </div>
+                <div class="card-footer">
+                    <span class="material-tag plastic">Plástico</span>
+                    <span class="material-tag paper">Papel</span>
+                    <span class="material-tag glass">Vidro</span>
+                    <span class="material-tag metal">Metal</span>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <div id="coletaModal" class="modal">
+        <div class="modal-content">
+        <form>
+            <h2>Registrar Coleta</h2>
+            <p class="modal-subtitle">Preencha as informações da coleta</p>
+
+            <div class="form-group">
+                <label for="ponto-coleta">Informações Básicas</label>
+                <input type="text" id="ponto-coleta" value="ONG Maravilha" disabled>
+            </div>
+
+            <div class="form-group">
+                <label>Materiais para Coleta</label>
+                <div class="checkbox-grid">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="mat-plastico" name="materiais" value="plastico">
+                        <label for="mat-plastico">Plástico</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="mat-papel" name="materiais" value="papel">
+                        <label for="mat-papel">Papel</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="mat-vidro" name="materiais" value="vidro">
+                        <label for="mat-vidro">Vidro</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="mat-metal" name="materiais" value="metal">
+                        <label for="mat-metal">Metal</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="mat-eletronicos" name="materiais" value="eletronicos">
+                        <label for="mat-eletronicos">Eletrônicos</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="mat-organicos" name="materiais" value="organicos">
+                        <label for="mat-organicos">Orgânicos</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="mat-roupas" name="materiais" value="roupas">
+                        <label for="mat-roupas">Roupas</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="mat-outras" name="materiais" value="outras">
+                        <label for="mat-outras">Outras</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Quantidade Estimada</label>
+                <div class="btn-group">
+                    <button type="button" class="btn-option">Pequena (até 5kgs)</button>
+                    <button type="button" class="btn-option">Média (5 - 15 kgs)</button>
+                    <button type="button" class="btn-option">Grande (15 - 30 kg)</button>
+                    <button type="button" class="btn-option">Muito Grande (30kg+)</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="peso-aprox">Peso Aproximado (kg)</label>
+                <input type="text" id="peso-aprox" placeholder="Ex: 12">
+            </div>
+
+            <div class="form-group">
+                <label for="observacoes">Informações adicionais</label>
+                <textarea id="observacoes" rows="4" placeholder="Observações:"></textarea>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn-cancel" data-close-modal>Cancelar</button>
+                <button type="submit" class="btn-submit">Registrar Coleta</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="feedbackModal" class="modal">
+    <div class="modal-content modal-sm">
+        <form>
+            <h2>Seu Feedback</h2>
+            
+            <div class="form-group">
+                <label>Como você avalia sua experiência?</label>
+                <div class="rating-stars">
+                    <input type="radio" id="star5" name="rating" value="5" /><label for="star5" title="5 stars"><i class="fas fa-star"></i></label>
+                    <input type="radio" id="star4" name="rating" value="4" /><label for="star4" title="4 stars"><i class="fas fa-star"></i></label>
+                    <input type="radio" id="star3" name="rating" value="3" /><label for="star3" title="3 stars"><i class="fas fa-star"></i></label>
+                    <input type="radio" id="star2" name="rating" value="2" /><label for="star2" title="2 stars"><i class="fas fa-star"></i></label>
+                    <input type="radio" id="star1" name="rating" value="1" /><label for="star1" title="1 star"><i class="fas fa-star"></i></label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="comentario">Comentário (Opcional)</label>
+                <textarea id="comentario" rows="5"></textarea>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn-cancel" data-close-modal>Cancelar</button>
+                <button type="submit" class="btn-submit">Salvar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="../js/pages/search.js" defer></script>
+
+    </body>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-about">
+                <div class="logo">
+                    <img src="https://via.placeholder.com/40x40.png?text=RF" alt="Logo Recicla Fácil">
+                    <span>Recicla Fácil</span>
+                </div>
+                <p>Transformando resíduos em recursos para um futuro mais sustentável.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Serviços</h4>
+                <ul>
+                    <li><a href="#">Feedback</a></li>
+                    <li><a href="#">Pontos de Coleta</a></li>
+                    <li><a href="#">Ranking</a></li>
+                    <li><a href="#">Educação Ambiental</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Suporte</h4>
+                <ul>
+                    <li><a href="#">Central de Ajuda</a></li>
+                    <li><a href="#">Contato</a></li>
+                    <li><a href="#">Termos de Uso</a></li>
+                    <li><a href="#">Privacidade</a></li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <h4>Conecte-se</h4>
+                <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-pinterest"></i></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Recicla Fácil. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+</html>

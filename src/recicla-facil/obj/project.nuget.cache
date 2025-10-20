@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "IBeDT5CYLuU=",
+  "dgSpecHash": "HyKN3l1rWM8=",
   "success": true,
-  "projectFilePath": "C:\\Users\\marco-pc\\Downloads\\recicla-facil\\recicla-facil.csproj",
+  "projectFilePath": "C:\\Users\\marco-pc\\Desktop\\puc\\pmv-ads-2025-2-e2-projeto-int-t4-ads-2025-2-recicla-facil\\src\\recicla-facil\\recicla-facil.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\marco-pc\\.nuget\\packages\\azure.core\\1.25.0\\azure.core.1.25.0.nupkg.sha512",
     "C:\\Users\\marco-pc\\.nuget\\packages\\azure.identity\\1.7.0\\azure.identity.1.7.0.nupkg.sha512",

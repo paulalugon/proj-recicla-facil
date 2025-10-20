@@ -113,7 +113,7 @@ namespace recicla_facil.Controllers
                     var org = new Organization
                     {
                         Name = user.Name,
-                        Description = "Organização cadastrada",
+                        Description = "",
                         OwnerId = user.Id
                     };
                     _context.Organizations.Add(org);

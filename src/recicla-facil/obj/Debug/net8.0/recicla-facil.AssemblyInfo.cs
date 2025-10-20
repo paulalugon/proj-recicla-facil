@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("recicla-facil")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e9b7cac62c6b0de71193d4485af2737d029a6161")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f42a55a950b1ec071591cd359e63929d650c8152")]
 [assembly: System.Reflection.AssemblyProductAttribute("recicla-facil")]
 [assembly: System.Reflection.AssemblyTitleAttribute("recicla-facil")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using recicla_facil.Models;
-using Microsoft.Extensions.Logging; // ImportaÁ„o necess·ria para ILogger
+using Microsoft.Extensions.Logging; // Importa√ß√£o necess√°ria para ILogger
 
 namespace recicla_facil.Controllers
 {
@@ -13,7 +13,7 @@ namespace recicla_facil.Controllers
         public AdminController(AppDbContext context, ILogger<AdminController> logger) // ILogger injetado no construtor
         {
             _context = context;
-            _logger = logger; // AtribuÌdo ao campo
+            _logger = logger; // Atribu√≠do ao campo
         }
 
         public async Task<IActionResult> Index()
@@ -26,17 +26,17 @@ namespace recicla_facil.Controllers
             // CA2254: Logging estruturado para controle de acesso
             if (userId == null || userType != "ONG")
             {
-                _logger.LogWarning("Tentativa de acesso n„o autorizado ‡ ·rea Admin. UserID: {UserId}, UserType: {UserType}", userId, userType);
+                _logger.LogWarning("Tentativa de acesso n√£o autorizado √† √°rea Admin. UserID: {UserId}, UserType: {UserType}", userId, userType);
                 return RedirectToAction("Index", "Home");
             }
 
             // CA2254: Logging estruturado
-            _logger.LogInformation("Usu·rio ONG {UserId} acessando a dashboard principal.", userId);
+            _logger.LogInformation("Usu√°rio ONG {UserId} acessando a dashboard principal.", userId);
 
             var org = await _context.Organizations.FirstOrDefaultAsync(o => o.OwnerId == userId.Value);
             if (org == null)
             {
-                _logger.LogWarning("OrganizaÁ„o n„o encontrada para ONG com UserID: {UserId}", userId);
+                _logger.LogWarning("Organiza√ß√£o n√£o encontrada para ONG com UserID: {UserId}", userId);
                 return RedirectToAction("Index", "Home");
             }
 
@@ -59,17 +59,17 @@ namespace recicla_facil.Controllers
             // CA2254: Logging estruturado para controle de acesso
             if (userId == null || userType != "ONG")
             {
-                _logger.LogWarning("Tentativa de acesso n„o autorizado ‡ p·gina de Coletas Pendentes. UserID: {UserId}, UserType: {UserType}", userId, userType);
+                _logger.LogWarning("Tentativa de acesso n√£o autorizado √† p√°gina de Coletas Pendentes. UserID: {UserId}, UserType: {UserType}", userId, userType);
                 return RedirectToAction("Index", "Home");
             }
 
             // CA2254: Logging estruturado
-            _logger.LogInformation("Usu·rio ONG {UserId} acessando coletas pendentes.", userId);
+            _logger.LogInformation("Usu√°rio ONG {UserId} acessando coletas pendentes.", userId);
 
             var org = await _context.Organizations.FirstOrDefaultAsync(o => o.OwnerId == userId.Value);
             if (org == null)
             {
-                _logger.LogWarning("OrganizaÁ„o n„o encontrada para ONG com UserID: {UserId} ao acessar coletas pendentes.", userId);
+                _logger.LogWarning("Organiza√ß√£o n√£o encontrada para ONG com UserID: {UserId} ao acessar coletas pendentes.", userId);
                 return RedirectToAction("Index", "Home");
             }
 
@@ -97,7 +97,7 @@ namespace recicla_facil.Controllers
             // CA2254: Logging estruturado para controle de acesso
             if (userId == null || userType != "ONG")
             {
-                _logger.LogWarning("Tentativa de confirmaÁ„o de coleta n„o autorizada. UserID: {UserId}, UserType: {UserType}", userId, userType);
+                _logger.LogWarning("Tentativa de confirma√ß√£o de coleta n√£o autorizada. UserID: {UserId}, UserType: {UserType}", userId, userType);
                 return RedirectToAction("Index", "Home");
             }
 
@@ -106,7 +106,7 @@ namespace recicla_facil.Controllers
                 var collection = await _context.GarbageCollections.Include(c => c.User).FirstOrDefaultAsync(c => c.Id == id);
                 if (collection == null)
                 {
-                    _logger.LogWarning("Coleta {CollectionId} n„o encontrada para confirmaÁ„o por UserID: {UserId}.", id, userId);
+                    _logger.LogWarning("Coleta {CollectionId} n√£o encontrada para confirma√ß√£o por UserID: {UserId}.", id, userId);
                     return NotFound();
                 }
 
@@ -114,13 +114,13 @@ namespace recicla_facil.Controllers
                 collection.ConfirmationStaffId = userId.Value;
                 collection.ConfirmationDate = DateTime.Now;
                 collection.ConfirmationNote = confirmationNote;
-                collection.User.Points += collection.Points; // Adicionando pontos ao usu·rio
-                collection.User.UpdatedAt = DateTime.Now; // Atualizando data do usu·rio
+                collection.User.Points += collection.Points; // Adicionando pontos ao usu√°rio
+                collection.User.UpdatedAt = DateTime.Now; // Atualizando data do usu√°rio
 
                 await _context.SaveChangesAsync();
 
                 // CA2254: Logging estruturado
-                _logger.LogInformation("Coleta {CollectionId} confirmada com sucesso pelo UserID: {ConfirmationStaffId}. Pontos adicionados ao usu·rio {CollectorUserId}.", id, userId, collection.User.Id);
+                _logger.LogInformation("Coleta {CollectionId} confirmada com sucesso pelo UserID: {ConfirmationStaffId}. Pontos adicionados ao usu√°rio {CollectorUserId}.", id, userId, collection.User.Id);
                 TempData["Success"] = "Coleta confirmada com sucesso!";
             }
             catch (Exception ex)
@@ -143,7 +143,7 @@ namespace recicla_facil.Controllers
             // CA2254: Logging estruturado para controle de acesso
             if (userId == null || userType != "ONG")
             {
-                _logger.LogWarning("Tentativa de rejeiÁ„o de coleta n„o autorizada. UserID: {UserId}, UserType: {UserType}", userId, userType);
+                _logger.LogWarning("Tentativa de rejei√ß√£o de coleta n√£o autorizada. UserID: {UserId}, UserType: {UserType}", userId, userType);
                 return RedirectToAction("Index", "Home");
             }
 
@@ -152,7 +152,7 @@ namespace recicla_facil.Controllers
                 var collection = await _context.GarbageCollections.FindAsync(id);
                 if (collection == null)
                 {
-                    _logger.LogWarning("Coleta {CollectionId} n„o encontrada para rejeiÁ„o por UserID: {UserId}.", id, userId);
+                    _logger.LogWarning("Coleta {CollectionId} n√£o encontrada para rejei√ß√£o por UserID: {UserId}.", id, userId);
                     return NotFound();
                 }
 
@@ -175,20 +175,17 @@ namespace recicla_facil.Controllers
             }
             return RedirectToAction("PendingCollections");
         }
-
+        // Exibe o ranking geral dos recicladores (PF e PJ)
         public async Task<IActionResult> Ranking()
         {
-            _logger.LogInformation("AdminController.Ranking acessado."); // Logging
-
-            // Acesso ao ranking n„o requer UserType "ONG" no controller, mas pode ser restringido na View se necess·rio
-            var users = await _context.Users
+            // Busca os 100 usu√°rios com mais pontos, de forma decrescente
+            var topUsers = await _context.Users
                 .Where(u => u.UserType == "PF" || u.UserType == "PJ")
                 .OrderByDescending(u => u.Points)
                 .Take(100)
                 .ToListAsync();
 
-            _logger.LogInformation("{Count} usu·rios carregados para a p·gina de Ranking.", users.Count);
-            return View(users);
+            return View(topUsers);
         }
     }
 }

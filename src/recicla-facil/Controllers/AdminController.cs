@@ -72,10 +72,17 @@ namespace recicla_facil.Controllers
             catch (Exception ex) { TempData["Error"] = "Erro ao rejeitar coleta: " + ex.Message; }
             return RedirectToAction("PendingCollections");
         }
+        // Exibe o ranking geral dos recicladores (PF e PJ)
         public async Task<IActionResult> Ranking()
         {
-            var users = await _context.Users.Where(u => u.UserType == "PF" || u.UserType == "PJ").OrderByDescending(u => u.Points).Take(100).ToListAsync();
-            return View(users);
+            // Busca os 100 usuários com mais pontos, de forma decrescente
+            var topUsers = await _context.Users
+                .Where(u => u.UserType == "PF" || u.UserType == "PJ")
+                .OrderByDescending(u => u.Points)
+                .Take(100)
+                .ToListAsync();
+
+            return View(topUsers);
         }
     }
 }

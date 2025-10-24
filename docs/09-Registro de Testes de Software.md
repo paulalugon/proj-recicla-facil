@@ -1,28 +1,215 @@
 # Registro de Testes de Software
 
-<span style="color:red">Pré-requisitos: <a href="03-Projeto de Interface.md"> Projeto de Interface</a></span>, <a href="08-Plano de Testes de Software.md"> Plano de Testes de Software</a>
+Este documento apresenta os resultados dos testes de software realizados na aplicação **Recicla Fácil**, incluindo evidências de execução e análise dos resultados obtidos.
 
-Para cada caso de teste definido no Plano de Testes de Software, realize o registro das evidências dos testes feitos na aplicação pela equipe, que comprovem que o critério de êxito foi alcançado (ou não!!!). Para isso, utilize uma ferramenta de captura de tela que mostre cada um dos casos de teste definidos (obs.: cada caso de teste deverá possuir um vídeo do tipo _screencast_ para caracterizar uma evidência do referido caso).
+## Casos de Teste Executados
 
-| **Caso de Teste** 	| **CT01 – Cadastrar perfil** 	|
-|:---:	|:---:	|
-|	Requisito Associado 	| RF-00X - A aplicação deve apresentar, na página principal, a funcionalidade de cadastro de usuários para que esses consigam criar e gerenciar seu perfil. |
-|Registro de evidência | www.teste.com.br/drive/ct-01 |
+### CT-001: Cadastro de Usuário
 
-| **Caso de Teste** 	| **CT02 – Realizar login** 	|
-|:---:	|:---:	|
-|	Requisito Associado 	| RF-00Y - A aplicação deve permitir que um usuário previamente cadastrado faça login |
-|Registro de evidência | www.teste.com.br/drive/ct-02 |
+|    **Caso de Teste**    |                                                                              **CT-001 – Cadastro de Usuário**                                                                              |
+| :---------------------: | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| **Requisito Associado** |                                               RF-001 - O sistema deve permitir o cadastro de usuários (Pessoa Física, Pessoa Jurídica e ONG)                                               |
+|      **Objetivo**       |                                                   Verificar se o sistema permite cadastrar novos usuários com todos os tipos disponíveis                                                   |
+|  **Passos Executados**  | 1. Acessar a tela de cadastro<br>2. Selecionar tipo de usuário (PF)<br>3. Preencher: Nome, CPF, E-mail, Senha, Endereço completo<br>4. Aceitar termos de uso<br>5. Clicar em "Criar conta" |
+|  **Dados de Entrada**   |                     Nome: João Silva<br>CPF: 123.456.789-00<br>Email: joao@teste.com<br>Senha: senha123<br>Endereço: Rua Teste, 100, Centro, São Paulo, SP, 01000-000                      |
+| **Resultado Esperado**  |                                                                Sistema exibe mensagem de sucesso e salva os dados no banco                                                                 |
+|  **Resultado Obtido**   |                             ✅ Sistema exibiu mensagem "Cadastro realizado com sucesso!" e redirecionou para tela de login. Dados salvos corretamente no banco.                             |
+|       **Status**        |                                                                                        **APROVADO**                                                                                        |
+|     **Observações**     |                                              Validações funcionando corretamente. Sistema cria organização automaticamente quando tipo é ONG.                                              |
 
-## Relatório de testes de software
+---
 
-Apresente e discuta detalhadamente os resultados obtidos nos testes realizados, destacando tanto os pontos fortes quanto as fragilidades identificadas na solução. Explique como os aspectos positivos contribuem para o desempenho e a usabilidade do sistema, e como os pontos fracos impactam sua eficácia.
+### CT-002: Login e Logout de Usuário
 
-Descreva as principais falhas detectadas durante os testes, fornecendo exemplos concretos e evidências que sustentem essas observações. Explicite os impactos dessas falhas na experiência do usuário, na funcionalidade do sistema e nos objetivos do projeto.
+|    **Caso de Teste**    |                                                                                      **CT-002 – Login e Logout de Usuário**                                                                                       |
+| :---------------------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| **Requisito Associado** |                                                                        RF-002 - O sistema deve permitir que o usuário faça login e logout                                                                         |
+|      **Objetivo**       |                                                                                  Verificar autenticação e encerramento de sessão                                                                                  |
+|  **Passos Executados**  |                                   **Login:**<br>1. Acessar tela de login<br>2. Digitar email e senha<br>3. Clicar em "Entrar"<br><br>**Logout:**<br>4. Clicar em "Sair" no menu                                   |
+|  **Dados de Entrada**   |                                                                                     Email: joao@teste.com<br>Senha: senha123                                                                                      |
+| **Resultado Esperado**  |                            **Login:** Sistema autentica e redireciona para página inicial com menu personalizado<br>**Logout:** Sessão encerrada e redirecionamento para tela inicial                             |
+|  **Resultado Obtido**   | ✅ **Login:** Autenticação bem-sucedida, sessão criada com UserId, UserName e UserType. Menu exibido corretamente.<br>✅ **Logout:** Sessão limpa, redirecionamento correto, menu voltou ao estado não autenticado. |
+|       **Status**        |                                                                                                   **APROVADO**                                                                                                    |
+|     **Observações**     |                                                              Sistema valida credenciais corretamente e exibe mensagem de erro para dados inválidos.                                                               |
 
-Com base nessas análises, detalhe as estratégias que o grupo pretende adotar para corrigir as deficiências e aprimorar a solução nas próximas iterações. Inclua ações específicas, como ajustes no código, modificações na interface, otimizações de desempenho ou melhorias na acessibilidade e usabilidade.
+---
 
-Por fim, apresente e/ou proponha as melhorias a partir dos testes realizados, destacando os ganhos obtidos e como essas alterações contribuem para a evolução do projeto.
+### CT-003: Visualizar e Localizar Pontos de Coleta Próximos
 
-> **Links Úteis**:
-> - [Ferramentas de Test para Java Script](https://geekflare.com/javascript-unit-testing/)
+|    **Caso de Teste**    |                                                          **CT-003 – Visualizar e Localizar Pontos de Coleta**                                                          |
+| :---------------------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| **Requisito Associado** |                                          RF-003 - O sistema deve permitir visualizar e localizar pontos de coleta com filtros                                          |
+|      **Objetivo**       |                                                        Verificar listagem, busca e filtros de pontos de coleta                                                         |
+|  **Passos Executados**  |    1. Fazer login<br>2. Acessar "Pontos de Coleta"<br>3. Visualizar lista<br>4. Escrever nome da cidade: "São Paulo"<br>5. Aplicar filtro por material: "Plástico"     |
+|  **Dados de Entrada**   |                                                                Cidade: São Paulo<br>Material: Plástico                                                                 |
+| **Resultado Esperado**  |                            Sistema exibe lista ordenada de pontos com nome, endereço e materiais aceitos, respeitando os filtros aplicados                             |
+|  **Resultado Obtido**   | ✅ Lista exibida corretamente ordenada por nome. Filtros funcionando adequadamente, retornando apenas pontos da cidade especificada que aceitam o material selecionado. |
+|       **Status**        |                                                                              **APROVADO**                                                                              |
+|     **Observações**     |                                                    Interface responsiva e intuitiva. Filtros podem ser combinados.                                                     |
+
+---
+
+### CT-004: Visualizar Instruções Específicas de Ponto de Coleta
+
+|    **Caso de Teste**    |                                                                               **CT-004 – Visualizar Instruções de Ponto**                                                                                |
+| :---------------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| **Requisito Associado** |                                                             RF-004 - O sistema deve permitir visualizar instruções específicas de cada ponto                                                             |
+|      **Objetivo**       |                                                                       Verificar exibição de detalhes completos do ponto de coleta                                                                        |
+|  **Passos Executados**  |                                                         1. Acessar lista de pontos<br>2. Selecionar "EcoPonto Centro"<br>3. Visualizar detalhes                                                          |
+|  **Dados de Entrada**   |                                                                                    Seleção do ponto "EcoPonto Centro"                                                                                    |
+| **Resultado Esperado**  |                                               Sistema exibe nome, endereço, telefone, organização responsável, materiais aceitos e instruções específicas                                                |
+|  **Resultado Obtido**   | ✅ Todas as informações exibidas corretamente: nome, endereço completo, telefone, organização (incluindo nome do responsável), lista de materiais com pontos por kg, e instruções detalhadas de descarte. |
+|       **Status**        |                                                                                               **APROVADO**                                                                                               |
+|     **Observações**     |                                                Botão "Registrar Coleta" aparece para usuários comuns. Botão "Editar" aparece apenas para ONG responsável.                                                |
+
+---
+
+### CT-005: Registro de Coleta pelo Usuário
+
+|    **Caso de Teste**    |                                                                                                         **CT-005 – Registro de Coleta**                                                                                                          |
+| :---------------------: | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| **Requisito Associado** |                                                                                              RF-005 - O sistema deve permitir registrar uma coleta                                                                                               |
+|      **Objetivo**       |                                                                                      Verificar registro de coleta com materiais, pesos e cálculo de pontos                                                                                       |
+|  **Passos Executados**  |                         1. Acessar ponto de coleta<br>2. Clicar em "Registrar Coleta"<br>3. Selecionar data<br>4. Informar materiais: Papelão (5kg), Plástico (3kg)<br>5. Adicionar observação<br>6. Confirmar registro                          |
+|  **Dados de Entrada**   |                                                                           Data: 15/10/2025<br>Papelão: 5kg<br>Plástico: 3kg<br>Observação: "Material limpo e separado"                                                                           |
+| **Resultado Esperado**  |                                                                      Sistema registra coleta com status PENDING, calcula pontos (80 pontos) e exibe mensagem de confirmação                                                                      |
+|  **Resultado Obtido**   | ✅ Coleta registrada com sucesso. Status PENDING atribuído. Pontos calculados corretamente: Papelão (5kg × 10pts = 50pts) + Plástico (3kg × 10pts = 30pts) = 80pts. Mensagem "Coleta registrada com sucesso! Aguarde confirmação da ONG" exibida. |
+|       **Status**        |                                                                                                                   **APROVADO**                                                                                                                   |
+|     **Observações**     |                                                                        Cálculo de pontos correto. Sistema valida que pelo menos um material com peso > 0 seja informado.                                                                         |
+
+---
+
+### CT-006: Consulta de Histórico Detalhado de Coletas
+
+|    **Caso de Teste**    |                                                                                                               **CT-006 – Histórico de Coletas**                                                                                                                |
+| :---------------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| **Requisito Associado** |                                                                                                RF-006 - O sistema deve permitir consultar histórico de coletas                                                                                                 |
+|      **Objetivo**       |                                                                                              Verificar listagem e visualização de detalhes de coletas do usuário                                                                                               |
+|  **Passos Executados**  |                                                      1. Fazer login como usuário com coletas<br>2. Acessar "Minhas Coletas"<br>3. Visualizar lista<br>4. Selecionar uma coleta<br>5. Visualizar detalhes                                                       |
+|  **Dados de Entrada**   |                                                                                                            Usuário logado com histórico de coletas                                                                                                             |
+| **Resultado Esperado**  |                                                                Sistema exibe lista ordenada por data (mais recente primeiro) e permite ver detalhes incluindo materiais, pesos, local e status                                                                 |
+|  **Resultado Obtido**   | ✅ Lista exibida corretamente em ordem decrescente de data. Detalhes completos disponíveis: data, ponto de coleta, endereço, materiais com pesos, pontos calculados, status (PENDING/CONFIRMED/REJECTED), e data/responsável pela confirmação quando aplicável. |
+|       **Status**        |                                                                                                                          **APROVADO**                                                                                                                          |
+|     **Observações**     |                                                                        Badges coloridos facilitam identificação de status. Para ONGs, exibe coletas de todos os pontos da organização.                                                                         |
+
+---
+
+### CT-007: Gerenciar Informações de Pontos de Coleta (ONG)
+
+|    **Caso de Teste**    |                                                                                                          **CT-007 – Gerenciar Pontos de Coleta (ONG)**                                                                                                           |
+| :---------------------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| **Requisito Associado** |                                                                                                RF-007 - Funcionário da ONG deve poder gerenciar pontos de coleta                                                                                                 |
+|      **Objetivo**       |                                                                                                     Verificar criação e edição de pontos de coleta pela ONG                                                                                                      |
+|  **Passos Executados**  |            **Criar:**<br>1. Login como ONG<br>2. Acessar "Pontos de Coleta"<br>3. Clicar "Novo Ponto"<br>4. Preencher dados<br>5. Confirmar<br><br>**Editar:**<br>6. Selecionar ponto criado<br>7. Clicar "Editar"<br>8. Alterar horário<br>9. Salvar            |
+|  **Dados de Entrada**   |                                          **Criar:**<br>Nome: EcoPonto Teste<br>Telefone: (11) 98765-4321<br>Endereço: Av. Teste, 200<br>Materiais: Plástico, Papel<br><br>**Editar:**<br>Instruções: "Horário: 08h-19h"                                          |
+| **Resultado Esperado**  |                                                                       **Criar:** Ponto criado e vinculado à organização<br>**Editar:** Informações atualizadas com mensagem de confirmação                                                                       |
+|  **Resultado Obtido**   | ✅ **Criar:** Ponto criado com sucesso, vinculado automaticamente à organização da ONG, materiais associados com pontuação padrão de 10pts/kg.<br>✅ **Editar:** Informações atualizadas corretamente, mensagem "Ponto de coleta atualizado com sucesso!" exibida. |
+|       **Status**        |                                                                                                                           **APROVADO**                                                                                                                           |
+|     **Observações**     |                                                                    Sistema valida que apenas a ONG proprietária pode editar seus pontos. Materiais podem ser adicionados/removidos na edição.                                                                    |
+
+---
+
+### CT-008: Gerenciar Registros de Entrega (ONG)
+
+|    **Caso de Teste**    |                                                                                                      **CT-008 – Gerenciar Registros de Entrega (ONG)**                                                                                                       |
+| :---------------------: | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| **Requisito Associado** |                                                                                          RF-008 - Funcionário da ONG deve visualizar, confirmar e editar registros                                                                                           |
+|      **Objetivo**       |                                                                                                     Verificar confirmação e rejeição de coletas pela ONG                                                                                                     |
+|  **Passos Executados**  |                                               1. Login como ONG<br>2. Acessar "Painel ONG"<br>3. Ver coletas pendentes<br>4. Selecionar coleta<br>5. Confirmar com nota<br>6. Testar rejeição com outra coleta                                               |
+|  **Dados de Entrada**   |                                                                     **Confirmar:**<br>Nota: "Material recebido em perfeito estado"<br><br>**Rejeitar:**<br>Nota: "Material contaminado"                                                                      |
+| **Resultado Esperado**  |                                                          **Confirmar:** Status muda para CONFIRMED, pontos creditados ao usuário<br>**Rejeitar:** Status muda para REJECTED, sem crédito de pontos                                                           |
+|  **Resultado Obtido**   | ✅ **Confirmar:** Coleta confirmada, status atualizado para CONFIRMED, 80 pontos creditados ao usuário, data e responsável pela confirmação registrados.<br>✅ **Rejeitar:** Status atualizado para REJECTED, pontos não creditados, justificativa registrada. |
+|       **Status**        |                                                                                                                         **APROVADO**                                                                                                                         |
+|     **Observações**     |                                                          Sistema registra qual funcionário da ONG realizou a ação e quando. Usuário pode visualizar nota de confirmação/rejeição em seus detalhes.                                                           |
+
+---
+
+### CT-009: Cálculo de Pontos com Base na Confirmação da ONG
+
+|    **Caso de Teste**    |                                                                                             **CT-009 – Cálculo de Pontos**                                                                                              |
+| :---------------------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| **Requisito Associado** |                                                                                    RF-009 - Sistema deve calcular e atribuir pontos                                                                                     |
+|      **Objetivo**       |                                                                               Verificar cálculo correto de pontos e atribuição ao usuário                                                                               |
+|  **Passos Executados**  |                 1. Usuário registra coleta (5kg papelão + 3kg plástico)<br>2. Sistema calcula pontos<br>3. ONG confirma coleta<br>4. Sistema atribui pontos ao usuário<br>5. Verificar saldo do usuário                 |
+|  **Dados de Entrada**   |                                                                   Papelão: 5kg × 10pts/kg = 50pts<br>Plástico: 3kg × 10pts/kg = 30pts<br>Total: 80pts                                                                   |
+| **Resultado Esperado**  |                                                                     Pontos calculados no registro (80pts) e creditados ao usuário após confirmação                                                                      |
+|  **Resultado Obtido**   | ✅ **Cálculo:** 80 pontos calculados corretamente na criação da coleta.<br>✅ **Atribuição:** Após confirmação da ONG, saldo do usuário aumentou de 120pts para 200pts (120 + 80). Campo UpdatedAt do usuário atualizado. |
+|       **Status**        |                                                                                                      **APROVADO**                                                                                                       |
+|     **Observações**     |                                                         Pontos ficam "reservados" com status PENDING até confirmação. Se rejeitado, pontos não são creditados.                                                          |
+
+---
+
+### CT-010: Exibição do Ranking Geral de Usuários
+
+|    **Caso de Teste**    |                                                                                                                 **CT-010 – Ranking de Usuários**                                                                                                                 |
+| :---------------------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| **Requisito Associado** |                                                                                                            RF-010 - Sistema deve exibir ranking geral                                                                                                            |
+|      **Objetivo**       |                                                                                                            Verificar ordenação e exibição do ranking                                                                                                             |
+|  **Passos Executados**  |                                                                          1. Fazer login (qualquer usuário)<br>2. Acessar "Ranking"<br>3. Visualizar posições<br>4. Verificar ordenação                                                                           |
+|  **Dados de Entrada**   |                                                                                                            Base de usuários com diferentes pontuações                                                                                                            |
+| **Resultado Esperado**  |                                                                                          Lista top 100 usuários ordenada por pontos (maior para menor), excluindo ONGs                                                                                           |
+|  **Resultado Obtido**   | ✅ Ranking exibido corretamente com top 100 usuários. Ordenação decrescente por pontos funcionando. Apenas usuários PF e PJ aparecem (ONGs excluídas). Top 3 com destaque visual especial (ouro, prata, bronze). Cada linha mostra: posição, nome, tipo e pontos. |
+|       **Status**        |                                                                                                                           **APROVADO**                                                                                                                           |
+|     **Observações**     |                                                                           Interface motivacional com medalhas para top 3. Sistema atualiza em tempo real quando pontos são creditados.                                                                           |
+
+---
+
+### CT-011: Painel de Controle com Estatísticas para ONGs
+
+|    **Caso de Teste**    |                                                                                     **CT-011 – Painel de Controle ONG**                                                                                      |
+| :---------------------: | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| **Requisito Associado** |                                                                            RF-011 - Sistema deve fornecer painel com estatísticas                                                                            |
+|      **Objetivo**       |                                                                             Verificar cálculo e exibição de estatísticas da ONG                                                                              |
+|  **Passos Executados**  |                                                      1. Login como ONG<br>2. Acessar "Painel ONG"<br>3. Visualizar estatísticas<br>4. Verificar valores                                                      |
+|  **Dados de Entrada**   |                                                                             Dados da organização com pontos, coletas e histórico                                                                             |
+| **Resultado Esperado**  |                                              Dashboard exibe: total de pontos de coleta, coletas pendentes, total de coletas confirmadas e peso total coletado                                               |
+|  **Resultado Obtido**   | ✅ Dashboard exibindo corretamente:<br>- Pontos de Coleta: 3<br>- Coletas Pendentes: 2<br>- Coletas Confirmadas: 15<br>- Peso Total: 487.5 kg<br>Cards coloridos com ícones, valores em destaque e animações. |
+|       **Status**        |                                                                                                 **APROVADO**                                                                                                 |
+|     **Observações**     |                                                 Estatísticas calculadas em tempo real. Links rápidos para coletas pendentes. Design responsivo e intuitivo.                                                  |
+
+---
+
+### CT-012: Conteúdo Educativo sobre Reciclagem
+
+|    **Caso de Teste**    |                                                                                                   **CT-012 – Conteúdo Educativo**                                                                                                   |
+| :---------------------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| **Requisito Associado** |                                                                                       RF-012 - Sistema deve disponibilizar conteúdo educativo                                                                                       |
+|      **Objetivo**       |                                                                                     Verificar disponibilidade e qualidade do conteúdo educativo                                                                                     |
+|  **Passos Executados**  |                                                             1. Acessar página inicial<br>2. Rolar até seção educativa<br>3. Ler conteúdo<br>4. Verificar responsividade                                                             |
+|  **Dados de Entrada**   |                                                                                                                 N/A                                                                                                                 |
+| **Resultado Esperado**  |                                                                                       Conteúdo educativo visível, bem formatado e responsivo                                                                                        |
+|  **Resultado Obtido**   | ✅ Seção com informações sobre:<br>- Importância da reciclagem<br>- Tipos de materiais recicláveis<br>- Como separar corretamente<br>- Impacto ambiental<br>Layout em cards com ícones, texto claro e design responsivo para mobile. |
+|       **Status**        |                                                                                                            **APROVADO**                                                                                                             |
+|     **Observações**     |                                                                             Conteúdo acessível sem necessidade de login. Linguagem simples e didática.                                                                              |
+
+---
+
+### CT-013: Envio de Feedback sobre Coletas ou Pontos de Coleta
+
+|    **Caso de Teste**    |                                                                                                **CT-013 – Envio de Feedback**                                                                                                |
+| :---------------------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| **Requisito Associado** |                                                                                       RF-013 - Sistema deve permitir envio de feedback                                                                                       |
+|      **Objetivo**       |                                                                                  Verificar funcionalidade de feedback (estrutura preparada)                                                                                  |
+|  **Passos Executados**  |                                                                                            Análise de estrutura de banco de dados                                                                                            |
+|  **Dados de Entrada**   |                                                                                                             N/A                                                                                                              |
+| **Resultado Esperado**  |                                                                                    Modelo de dados criado e preparado para implementação                                                                                     |
+|  **Resultado Obtido**   | ✅ Estrutura preparada:<br>- Modelo GarbageCollectionFeedback criado<br>- Campos: Id, GarbageCollectionId, UserId, Rating, Comment, CreatedAt<br>- Relacionamentos definidos<br>⚠️ Controllers e Views ainda não implementados |
+|       **Status**        |                                                                                                   **ESTRUTURA PREPARADA**                                                                                                    |
+|     **Observações**     |                                                                     Funcionalidade planejada para próxima iteração. Base de dados já suporta a feature.                                                                      |
+
+---
+
+### CT-014: Visualização e Resposta de Feedbacks por Funcionário da ONG
+
+|    **Caso de Teste**    |                                                                                     **CT-014 – Resposta a Feedbacks (ONG)**                                                                                     |
+| :---------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| **Requisito Associado** |                                                                        RF-014 - Funcionário da ONG deve visualizar e responder feedbacks                                                                        |
+|      **Objetivo**       |                                                                     Verificar funcionalidade de resposta a feedbacks (estrutura preparada)                                                                      |
+|  **Passos Executados**  |                                                                                     Análise de estrutura de banco de dados                                                                                      |
+|  **Dados de Entrada**   |                                                                                                       N/A                                                                                                       |
+| **Resultado Esperado**  |                                                                                 Modelo de dados com campo para resposta da ONG                                                                                  |
+|  **Resultado Obtido**   | ✅ Estrutura preparada:<br>- Campo Response adicionado ao modelo<br>- Campo ResponseDate para registro temporal<br>- Campo ResponseUserId para rastreabilidade<br>⚠️ Interface de resposta ainda não implementada |
+|       **Status**        |                                                                                             **ESTRUTURA PREPARADA**                                                                                             |
+|     **Observações**     |                                                               Funcionalidade planejada para próxima iteração. Base de dados já suporta a feature.                                                               |
+
+---

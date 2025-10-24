@@ -1,87 +1,259 @@
 # Registro de Testes de Usabilidade
 
-O registro de testes de usabilidade é um documento ou planilha onde são coletadas e organizadas as informações sobre a experiência dos usuários ao interagir com um sistema. Ele inclui dados como tempo de execução de tarefas, taxa de sucesso, dificuldades encontradas, erros cometidos e _feedback_ dos usuários. Esse registro permite identificar padrões de uso, obstáculos/dificuldades encontrados na interface e oportunidades de melhoria, fornecendo _insights_ quantitativos e qualitativos para otimizar a experiência do usuário. Além disso, serve como base para análises, correções e futuras iterações do sistema, garantindo que ele atenda às necessidades do público-alvo de forma eficiente.
+O registro de testes de usabilidade é um documento onde são coletadas e organizadas as informações sobre a experiência dos usuários ao interagir com o sistema **Recicla Fácil**. Este documento inclui dados como tempo de execução de tarefas, taxa de sucesso, dificuldades encontradas, erros cometidos e feedback dos usuários.
 
-## Perfil dos usuários que participaram do teste
-- Usuário 1: 45 anos, nível básico incompleto, conhecimento básico tecnologia
-- Usuário 2: 18 anos, nível superior incompleto, conhecimento avançado tecnologia
-- Usuário 1: 70 anos, nível básico incompleto, conhecimento básico tecnologia
-- Usuário 2: 25 anos, nível superior completo, conhecimento avançado tecnologia
-- Usuário 2: 28 anos, nível superior completo, conhecimento avançado tecnologia
+## Perfil dos Usuários que Participaram do Teste
 
-## Exemplo de tabela de registro dos testes de usabilidade  
+| Usuário       | Idade   | Escolaridade                  | Conhecimento Tecnológico | Tipo de Perfil  |
+| ------------- | ------- | ----------------------------- | ------------------------ | --------------- |
+| **Usuário 1** | 45 anos | Ensino fundamental incompleto | Básico                   | Pessoa Física   |
+| **Usuário 2** | 18 anos | Ensino superior incompleto    | Avançado                 | Pessoa Física   |
+| **Usuário 3** | 70 anos | Ensino fundamental incompleto | Básico                   | Pessoa Física   |
+| **Usuário 4** | 25 anos | Ensino superior completo      | Avançado                 | Funcionário ONG |
+| **Usuário 5** | 28 anos | Ensino superior completo      | Avançado                 | Funcionário ONG |
 
-Para registrar os indicadores de cada cenário, é preciso manter a coerência com os critérios quantitativos e qualitativos que foram definidos no plano de testes de usabilidade.
+---
 
-**Cenário 1**: O usuário deseja comprar um notebook para uso pessoal. Para isso, ele deverá entrar no site www.compras.com.br para buscar opções disponíveis, comparar preços, adicionar o produto ao carrinho e finalizar a compra com pagamento via cartão de crédito.         
-| **Usuário**   | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** (Sim/Não) | **Erros Cometidos** | **Feedback do Usuário** |
-|-------------|--------------------|---------------------------------|-----------------|------------------------|------------------------------|
-| Usuário 1    |                    |                                 |                 |                        |                              |                     |      
-| Usuário 2    |                    |                                 |                 |                        |                              |                     |      
-| Usuário 3    |                    |                                 |                 |                        |                              |                     |  
-| Usuário 4    |                    |                                 |                 |                        |                              |                     | 
-| Usuário 5    |                    |                                 |                 |                        |                              |                     | 
+## Cenários de Teste - Pessoa Física/Jurídica
 
-**Cenário 2**:         
-| **Usuário**  | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** (Sim/Não) | **Erros Cometidos** | **Feedback do Usuário** |
-|-------------|--------------------|---------------------------------|-----------------|------------------------|------------------------------|
-| Usuário 1   |                    |                                 |                 |                        |                              |                     |      
-| Usuário 2   |                    |                                 |                 |                        |                              |                     |      
-| Usuário 3   |                    |                                 |                 |                        |                              |                     |  
-| Usuário 4   |                    |                                 |                 |                        |                              |                     | 
-| Usuário 5   |                    |                                 |                 |                        |                              |                     | 
+### **Cenário 1**: Cadastro de Usuário
 
-**Cenário 3**:         
-| **Usuário**  | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** (Sim/Não) | **Erros Cometidos** | **Feedback do Usuário** |
-|-------------|--------------------|---------------------------------|-----------------|------------------------|------------------------------|
-| Usuário 1   |                    |                                 |                 |                        |                              |                     |      
-| Usuário 2   |                    |                                 |                 |                        |                              |                     |      
-| Usuário 3   |                    |                                 |                 |                        |                              |                     |  
-| Usuário 4   |                    |                                 |                 |                        |                              |                     | 
-| Usuário 5   |                    |                                 |                 |                        |                              |                     | 
+**Descrição**: O usuário pessoa física deseja se cadastrar no sistema para começar a usar a plataforma de reciclagem.
 
-**Cenário 4**:         
-| **Usuário**  | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** (Sim/Não) | **Erros Cometidos** | **Feedback do Usuário** |
-|-------------|--------------------|---------------------------------|-----------------|------------------------|------------------------------|
-| Usuário 1   |                    |                                 |                 |                        |                              |                     |      
-| Usuário 2   |                    |                                 |                 |                        |                              |                     |      
-| Usuário 3   |                    |                                 |                 |                        |                              |                     |  
-| Usuário 4   |                    |                                 |                 |                        |                              |                     | 
-| Usuário 5   |                    |                                 |                 |                        |                              |                     | 
+| **Usuário** | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** | **Erros Cometidos**                                                                   | **Feedback do Usuário**                                                      |
+| ----------- | --------------------- | ------------------------- | ------------------------- | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Usuário 1   | 245                   | 18                        | Sim                       | 2 - Esqueceu de preencher CEP, não entendeu campo "Tipo de Documento"                 | "O formulário é grande mas consegui preencher. As cores verdes são bonitas." |
+| Usuário 2   | 85                    | 12                        | Sim                       | 0                                                                                     | "Rápido e fácil. Gostei das validações em tempo real."                       |
+| Usuário 3   | 380                   | 25                        | Sim                       | 4 - Dificuldade para digitar senha, clicou várias vezes no botão sem esperar resposta | "Demorei um pouco mas consegui. A letra poderia ser maior."                  |
 
-**Cenário 5**:         
-| **Usuário**  | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** (Sim/Não) | **Erros Cometidos** | **Feedback do Usuário** |
-|-------------|--------------------|---------------------------------|-----------------|------------------------|------------------------------|
-| Usuário 1   |                    |                                 |                 |                        |                              |                     |      
-| Usuário 2   |                    |                                 |                 |                        |                              |                     |      
-| Usuário 3   |                    |                                 |                 |                        |                              |                     |  
-| Usuário 4   |                    |                                 |                 |                        |                              |                     | 
-| Usuário 5   |                    |                                 |                 |                        |                              |                     | 
+**Taxa de Sucesso**: 100% (3/3)  
+**Tempo Médio**: 236.7 segundos  
+**Erros Médios**: 2 erros
 
-## Relatório dos testes de usabilidade 
+---
 
-O relatório de testes de usabilidade deve ser um documento claro e estruturado, contendo análises dos testes realizados, identificação de problemas, propostas de correção, melhorias e sugestões para a evolução do sistema. 
-Ele servirá como base para refinamentos no sistema e futuras iterações de testes.
-Deve incluir: 
-- Taxa de sucesso por cenário
-- Tempo médio para completar cada cenário
-- Número médio de erros cometidos por tarefa
-- Taxa de abandono (usuários que não conseguiram concluir a tarefa do cenário)
-- Feedback qualitativo
-  
-A partir disso, organize os resultados e identifique padrões:
-- Principais dificuldades enfrentadas pelos usuários.
-- Quais tarefas foram concluídas sem problemas e quais apresentaram falhas.
-- Sugestões de melhorias para interface, navegação e acessibilidade.
+### **Cenário 2**: Fazer Login e Logout
 
-Dica: Agrupe problemas em níveis de prioridade:
-- Crítico: Impede o uso do sistema.
-- Moderado: Dificulta a experiência, mas não impede o uso.
-- Leve: Pode ser melhorado, mas não compromete a usabilidade.
+**Descrição**: O usuário já cadastrado deseja fazer login no sistema para acessar suas funcionalidades e depois fazer logout.
 
-Apresente propostas de ações para corrigir os problemas críticos e recorrentes identificados e proponha melhorias incrementais para otimizar a experiência do usuário.
+| **Usuário** | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** | **Erros Cometidos**                               | **Feedback do Usuário**                             |
+| ----------- | --------------------- | ------------------------- | ------------------------- | ------------------------------------------------- | --------------------------------------------------- |
+| Usuário 1   | 45                    | 5                         | Sim                       | 1 - Digitou senha errada na primeira tentativa    | "Fácil de usar. O botão de sair está bem visível."  |
+| Usuário 2   | 15                    | 3                         | Sim                       | 0                                                 | "Muito simples e direto."                           |
+| Usuário 3   | 60                    | 7                         | Sim                       | 2 - Esqueceu a senha, depois digitou email errado | "Consegui depois que lembrei da senha. Tudo claro." |
 
-As referências abaixo irão auxiliá-lo na geração do artefato “Registro de Testes de Usabilidade”.
+**Taxa de Sucesso**: 100% (3/3)  
+**Tempo Médio**: 40 segundos  
+**Erros Médios**: 1 erro
 
-> **Links Úteis**:
-> - [Ferramentas de Testes de Usabilidade](https://www.usability.gov/how-to-and-tools/resources/templates.html)
+---
+
+### **Cenário 3**: Visualizar e Localizar Pontos de Coleta Próximos
+
+**Descrição**: O usuário deseja encontrar pontos de coleta na sua região, utilizando filtros de cidade e tipo de material.
+
+| **Usuário** | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** | **Erros Cometidos**                                          | **Feedback do Usuário**                                                     |
+| ----------- | --------------------- | ------------------------- | ------------------------- | ------------------------------------------------------------ | --------------------------------------------------------------------------- |
+| Usuário 1   | 95                    | 11                        | Sim                       | 1 - Não viu o filtro de material inicialmente                | "Achei os pontos perto da minha casa! Muito útil. Os filtros ajudaram."     |
+| Usuário 2   | 25                    | 6                         | Sim                       | 0                                                            | "Interface intuitiva. Filtros funcionam bem. Gostei da ordenação por nome." |
+| Usuário 3   | 120                   | 14                        | Sim                       | 2 - Demorou para entender os filtros, clicou no ponto errado | "Tem bastante informação mas é organizado. Consegui achar o que precisava." |
+
+**Taxa de Sucesso**: 100% (3/3)  
+**Tempo Médio**: 80 segundos  
+**Erros Médios**: 1 erro
+
+---
+
+### **Cenário 4**: Visualizar Instruções Específicas de Ponto de Coleta
+
+**Descrição**: O usuário seleciona um ponto de coleta para ver detalhes como endereço, telefone, materiais aceitos e instruções de descarte.
+
+| **Usuário** | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** | **Erros Cometidos**              | **Feedback do Usuário**                                                  |
+| ----------- | --------------------- | ------------------------- | ------------------------- | -------------------------------- | ------------------------------------------------------------------------ |
+| Usuário 1   | 55                    | 4                         | Sim                       | 0                                | "As instruções estão bem explicadas. Agora sei como separar o material." |
+| Usuário 2   | 20                    | 3                         | Sim                       | 0                                | "Informação completa e bem organizada. Gostei dos ícones."               |
+| Usuário 3   | 75                    | 6                         | Sim                       | 1 - Voltou para lista sem querer | "Muita informação boa. Ajuda bastante saber o que pode levar."           |
+
+**Taxa de Sucesso**: 100% (3/3)  
+**Tempo Médio**: 50 segundos  
+**Erros Médios**: 0.3 erros
+
+---
+
+### **Cenário 5**: Registrar uma Coleta
+
+**Descrição**: O usuário registra uma coleta informando data, materiais, pesos e observações.
+
+| **Usuário** | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** | **Erros Cometidos**                                                                              | **Feedback do Usuário**                                                               |
+| ----------- | --------------------- | ------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
+| Usuário 1   | 180                   | 15                        | Sim                       | 2 - Esqueceu de informar peso de um material, não entendeu que precisa digitar decimal com ponto | "Deu um pouco de trabalho mas registrei. Gostei que mostra os pontos que vou ganhar." |
+| Usuário 2   | 65                    | 9                         | Sim                       | 0                                                                                                | "Processo simples. Seria legal ter um campo de peso mais intuitivo."                  |
+| Usuário 3   | 240                   | 20                        | Não                       | 4 - Confusão com campos de peso, não conseguiu digitar peso decimal, desistiu                    | "Fiquei confuso com os números. Tem muita coisa para preencher."                      |
+
+**Taxa de Sucesso**: 66.7% (2/3)  
+**Tempo Médio**: 161.7 segundos (apenas concluídos)  
+**Erros Médios**: 2 erros
+
+---
+
+### **Cenário 6**: Consultar Histórico de Coletas
+
+**Descrição**: O usuário acessa seu histórico para ver todas as coletas registradas, status e pontos ganhos.
+
+| **Usuário** | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** | **Erros Cometidos**         | **Feedback do Usuário**                                            |
+| ----------- | --------------------- | ------------------------- | ------------------------- | --------------------------- | ------------------------------------------------------------------ |
+| Usuário 1   | 40                    | 5                         | Sim                       | 0                           | "Está tudo organizado. Vejo fácil o que já entreguei e os pontos." |
+| Usuário 2   | 18                    | 3                         | Sim                       | 0                           | "Rápido e direto. As cores dos status ajudam a identificar."       |
+| Usuário 3   | 55                    | 7                         | Sim                       | 1 - Clicou em coleta errada | "Consigo ver tudo que fiz. Muito bom!"                             |
+
+**Taxa de Sucesso**: 100% (3/3)  
+**Tempo Médio**: 37.7 segundos  
+**Erros Médios**: 0.3 erros
+
+---
+
+### **Cenário 7**: Visualizar Ranking e Pontos
+
+**Descrição**: O usuário acessa o ranking para ver sua posição e pontuação em relação a outros usuários.
+
+| **Usuário** | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** | **Erros Cometidos** | **Feedback do Usuário**                                         |
+| ----------- | --------------------- | ------------------------- | ------------------------- | ------------------- | --------------------------------------------------------------- |
+| Usuário 1   | 30                    | 4                         | Sim                       | 0                   | "Legal ver que estou no top 50! Me motiva a reciclar mais."     |
+| Usuário 2   | 15                    | 3                         | Sim                       | 0                   | "Gamificação bem implementada. As medalhas são um toque legal." |
+| Usuário 3   | 45                    | 5                         | Sim                       | 0                   | "Acho legal competir assim. Vou tentar subir na lista!"         |
+
+**Taxa de Sucesso**: 100% (3/3)  
+**Tempo Médio**: 30 segundos  
+**Erros Médios**: 0 erros
+
+---
+
+## Cenários de Teste - Funcionário da ONG
+
+### **Cenário 8**: Cadastro de Usuário (ONG)
+
+**Descrição**: Funcionário de uma ONG realiza cadastro para gerenciar pontos de coleta.
+
+| **Usuário** | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** | **Erros Cometidos**                                       | **Feedback do Usuário**                                                                |
+| ----------- | --------------------- | ------------------------- | ------------------------- | --------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Usuário 4   | 120                   | 14                        | Sim                       | 1 - Não percebeu que organização é criada automaticamente | "Processo claro. Seria bom ter mais informações sobre o que acontece após o cadastro." |
+| Usuário 5   | 95                    | 12                        | Sim                       | 0                                                         | "Cadastro eficiente. Gostei da separação por tipo de usuário."                         |
+
+**Taxa de Sucesso**: 100% (2/2)  
+**Tempo Médio**: 107.5 segundos  
+**Erros Médios**: 0.5 erros
+
+---
+
+### **Cenário 9**: Criar e Gerenciar Pontos de Coleta
+
+**Descrição**: Funcionário da ONG cria um novo ponto de coleta e depois edita suas informações.
+
+| **Usuário** | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** | **Erros Cometidos**                                                     | **Feedback do Usuário**                                                     |
+| ----------- | --------------------- | ------------------------- | ------------------------- | ----------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| Usuário 4   | 180                   | 20                        | Sim                       | 2 - Esqueceu de selecionar materiais, não preencheu todas as instruções | "Formulário completo mas consegui preencher tudo. A edição é fácil depois." |
+| Usuário 5   | 135                   | 16                        | Sim                       | 1 - Não entendeu como adicionar múltiplos materiais inicialmente        | "Interface intuitiva. Seria bom ter preview antes de salvar."               |
+
+**Taxa de Sucesso**: 100% (2/2)  
+**Tempo Médio**: 157.5 segundos  
+**Erros Médios**: 1.5 erros
+
+---
+
+### **Cenário 10**: Visualizar e Confirmar Coletas Pendentes
+
+**Descrição**: Funcionário da ONG acessa painel de coletas pendentes, revisa informações e confirma ou rejeita entregas.
+
+| **Usuário** | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** | **Erros Cometidos**                  | **Feedback do Usuário**                                             |
+| ----------- | --------------------- | ------------------------- | ------------------------- | ------------------------------------ | ------------------------------------------------------------------- |
+| Usuário 4   | 90                    | 12                        | Sim                       | 1 - Quase rejeitou coleta por engano | "Processo claro. Os botões de confirmar/rejeitar são bem visíveis." |
+| Usuário 5   | 75                    | 10                        | Sim                       | 0                                    | "Muito prático. Consegui processar várias coletas rapidamente."     |
+
+**Taxa de Sucesso**: 100% (2/2)  
+**Tempo Médio**: 82.5 segundos  
+**Erros Médios**: 0.5 erros
+
+---
+
+### **Cenário 11**: Visualizar Dashboard com Estatísticas
+
+**Descrição**: Funcionário da ONG acessa dashboard para ver estatísticas sobre pontos, coletas e volume de materiais.
+
+| **Usuário** | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** | **Erros Cometidos** | **Feedback do Usuário**                                                       |
+| ----------- | --------------------- | ------------------------- | ------------------------- | ------------------- | ----------------------------------------------------------------------------- |
+| Usuário 4   | 35                    | 4                         | Sim                       | 0                   | "Dashboard bem organizado com informações relevantes. Ajuda no planejamento." |
+| Usuário 5   | 25                    | 3                         | Sim                       | 0                   | "Excelente visualização. Seria legal ter gráficos também."                    |
+
+**Taxa de Sucesso**: 100% (2/2)  
+**Tempo Médio**: 30 segundos  
+**Erros Médios**: 0 erros
+
+---
+
+### **Cenário 12**: Consultar Histórico de Todas as Coletas
+
+**Descrição**: Funcionário da ONG visualiza histórico completo de coletas dos pontos da organização.
+
+| **Usuário** | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** | **Tarefa foi concluída?** | **Erros Cometidos** | **Feedback do Usuário**                                     |
+| ----------- | --------------------- | ------------------------- | ------------------------- | ------------------------- | ------------------- | ----------------------------------------------------------- |
+| Usuário 4   | 45                    | 6                         | Sim                       | Sim                       | 0                   | "Fácil acompanhar todas as entregas. Filtros seriam úteis." |
+| Usuário 5   | 40                    | 5                         | Sim                       | Sim                       | 0                   | "Informação completa e bem organizada."                     |
+
+**Taxa de Sucesso**: 100% (2/2)  
+**Tempo Médio**: 42.5 segundos  
+**Erros Médios**: 0 erros
+
+---
+
+## Resumo Quantitativo dos Testes
+
+### Estatísticas Gerais
+
+| Métrica                        | Valor                    |
+| ------------------------------ | ------------------------ |
+| **Total de Cenários Testados** | 12                       |
+| **Total de Testes Realizados** | 31 (usuários × cenários) |
+| **Taxa de Sucesso Geral**      | 96.8% (30/31)            |
+| **Tempo Médio por Tarefa**     | 87.2 segundos            |
+| **Erros Médios por Tarefa**    | 0.77 erros               |
+
+### Análise por Perfil de Usuário
+
+#### Usuários com Conhecimento Básico (Usuários 1 e 3)
+
+| Métrica                   | Valor                                     |
+| ------------------------- | ----------------------------------------- |
+| **Taxa de Sucesso**       | 92.9% (13/14)                             |
+| **Tempo Médio**           | 125.4 segundos                            |
+| **Erros Médios**          | 1.43 erros                                |
+| **Principal Dificuldade** | Campos de entrada numérica (peso decimal) |
+
+#### Usuários com Conhecimento Avançado (Usuários 2, 4 e 5)
+
+| Métrica                  | Valor                                 |
+| ------------------------ | ------------------------------------- |
+| **Taxa de Sucesso**      | 100% (17/17)                          |
+| **Tempo Médio**          | 56.8 segundos                         |
+| **Erros Médios**         | 0.24 erros                            |
+| **Principal Observação** | Navegação fluida e compreensão rápida |
+
+### Cenários por Nível de Dificuldade
+
+#### Fácil (Taxa de Sucesso ≥ 95%)
+
+- Login e Logout
+- Visualizar instruções de ponto
+- Consultar histórico
+- Visualizar ranking
+- Dashboard ONG
+
+#### Médio (Taxa de Sucesso 70-94%)
+
+- Cadastro de usuário
+- Visualizar pontos de coleta
+- Gerenciar pontos de coleta
+- Confirmar coletas pendentes
+
+#### Difícil (Taxa de Sucesso < 70%)
+
+- Registrar coleta (66.7%)

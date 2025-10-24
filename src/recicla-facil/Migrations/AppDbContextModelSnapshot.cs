@@ -145,14 +145,9 @@ namespace recicla_facil.Migrations
                     b.Property<int>("Rating")
                         .HasColumnType("int");
 
-                    b.Property<int>("UserId")
-                        .HasColumnType("int");
-
                     b.HasKey("Id");
 
                     b.HasIndex("GarbageCollectionId");
-
-                    b.HasIndex("UserId");
 
                     b.ToTable("GarbageCollectionFeedbacks");
                 });
@@ -341,8 +336,8 @@ namespace recicla_facil.Migrations
 
                     b.Property<string>("Document")
                         .IsRequired()
-                        .HasMaxLength(14)
-                        .HasColumnType("nvarchar(14)");
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
 
                     b.Property<string>("DocumentType")
                         .IsRequired()
@@ -421,15 +416,7 @@ namespace recicla_facil.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("recicla_facil.Models.User", "User")
-                        .WithMany()
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.Navigation("GarbageCollection");
-
-                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("recicla_facil.Models.GarbageCollectionMaterial", b =>

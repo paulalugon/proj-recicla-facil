@@ -13,6 +13,10 @@
     
     <!-- CSS Customizado -->
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <!-- Costumização Busca de Pontos -->
+    <link rel="stylesheet" href="~/css/station.css" />  
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <header>
@@ -38,11 +42,14 @@
                                     <i class="bi bi-geo-alt"></i> Pontos de Coleta
                                 </a>
                             </li>
-                            <li class="nav-item">
-                                <a class="nav-link" asp-controller="Collection" asp-action="MyCollections">
+                            @if (Context.Session.GetString("UserType") != "ONG")
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-controller="Collection" asp-action="MyCollections">
                                     <i class="bi bi-clipboard-check"></i> Minhas Coletas
                                 </a>
                             </li>
+                            }
                             <li class="nav-item">
                                 <a class="nav-link" asp-controller="Admin" asp-action="Ranking">
                                     <i class="bi bi-trophy"></i> Ranking

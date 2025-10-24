@@ -19,9 +19,9 @@ namespace recicla_facil.Models
         public string City { get; set; }
         [Required][MaxLength(10)]
         public string PostalCode { get; set; }
-        [Required]
+      
         public decimal Latitude { get; set; }
-        [Required]
+        
         public decimal Longitude { get; set; }
     }
 }

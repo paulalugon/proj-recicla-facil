@@ -1,73 +1,217 @@
-﻿@model recicla_facil.Models.GarbageCollectionFeedback
+@model recicla_facil.Models.GarbageCollectionFeedback
 
 @{
     ViewData["Title"] = "Enviar Feedback";
 }
 
-<div class="card shadow-lg mt-4">
-    <div class="card-header bg-primary text-white">
-        <h3><i class="bi bi-star"></i> Enviar Feedback da Coleta</h3>
-    </div>
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">
+                        <i class="bi bi-star-fill"></i> Enviar Feedback da Coleta
+                    </h3>
+                </div>
 
-    <div class="card-body">
-        <form asp-action="Create" method="post">
-            <input type="hidden" asp-for="GarbageCollectionId" />
-            <input type="hidden" asp-for="UserId" />
+                <div class="card-body">
+                    @if (TempData["Error"] != null)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            <i class="bi bi-exclamation-triangle-fill"></i> @TempData["Error"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
 
-            <div class="mb-3">
-                <label class="form-label">Avaliação (1 a 5 estrelas)</label>
-                <div class="star-rating">
-                    <input type="radio" id="star5" name="Rating" value="5" /><label for="star5">★</label>
-                    <input type="radio" id="star4" name="Rating" value="4" /><label for="star4">★</label>
-                    <input type="radio" id="star3" name="Rating" value="3" /><label for="star3">★</label>
-                    <input type="radio" id="star2" name="Rating" value="2" /><label for="star2">★</label>
-                    <input type="radio" id="star1" name="Rating" value="1" /><label for="star1">★</label>
+                    @if (!ViewData.ModelState.IsValid)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            <i class="bi bi-exclamation-triangle-fill"></i>
+                            <strong>Atenção!</strong> Por favor, corrija os erros abaixo:
+                            <div asp-validation-summary="All" class="mt-2"></div>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    <form asp-action="Create" method="post" id="feedbackForm">
+                        @Html.AntiForgeryToken()
+                        
+                        <input type="hidden" asp-for="GarbageCollectionId" />
+                        <input type="hidden" asp-for="UserId" />
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">
+                                <i class="bi bi-star"></i> Avaliação *
+                            </label>
+                            <div class="star-rating" id="starRating">
+                                <input type="radio" id="star5" name="Rating" value="5" required />
+                                <label for="star5" title="Excelente">★</label>
+                                
+                                <input type="radio" id="star4" name="Rating" value="4" required />
+                                <label for="star4" title="Muito Bom">★</label>
+                                
+                                <input type="radio" id="star3" name="Rating" value="3" required />
+                                <label for="star3" title="Bom">★</label>
+                                
+                                <input type="radio" id="star2" name="Rating" value="2" required />
+                                <label for="star2" title="Regular">★</label>
+                                
+                                <input type="radio" id="star1" name="Rating" value="1" required />
+                                <label for="star1" title="Ruim">★</label>
+                            </div>
+                            <small class="text-muted d-block mt-2" id="ratingText">Selecione uma avaliação</small>
+                            <span asp-validation-for="Rating" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">
+                                <i class="bi bi-chat-left-text"></i> Comentário *
+                            </label>
+                            <textarea asp-for="Comment" 
+                                      class="form-control" 
+                                      rows="4" 
+                                      placeholder="Compartilhe sua experiência com esta coleta..."
+                                      maxlength="500"
+                                      required></textarea>
+                            <div class="d-flex justify-content-between mt-1">
+                                <span asp-validation-for="Comment" class="text-danger"></span>
+                                <small class="text-muted" id="charCount">0/500 caracteres</small>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="bi bi-send-fill"></i> Enviar Feedback
+                            </button>
+
+                            <a href="@Url.Action("Details", "Collection", new { id = Model.GarbageCollectionId })"
+                               class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Voltar
+                            </a>
+                        </div>
+                    </form>
                 </div>
             </div>
-
-            <div class="mb-3">
-                <label class="form-label">Comentário</label>
-                <textarea asp-for="Comment" class="form-control" rows="3" placeholder="Escreva seu feedback..."></textarea>
-                <span asp-validation-for="Comment" class="text-danger"></span>
-            </div>
-
-            <button type="submit" class="btn btn-success w-100 mt-3">
-                <i class="bi bi-send"></i> Enviar Feedback
-            </button>
-
-            <a href="@Url.Action("Details", "Collection", new { id = Model.GarbageCollectionId })"
-               class="btn btn-secondary w-100 mt-2">
-                <i class="bi bi-arrow-left"></i> Voltar
-            </a>
-        </form>
+        </div>
     </div>
 </div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    
+    <script>
+        $(document).ready(function() {
+            // Contador de caracteres
+            const commentField = $('textarea[name="Comment"]');
+            const charCount = $('#charCount');
+            
+            commentField.on('input', function() {
+                const length = $(this).val().length;
+                charCount.text(length + '/500 caracteres');
+                
+                if (length > 450) {
+                    charCount.addClass('text-warning');
+                } else {
+                    charCount.removeClass('text-warning');
+                }
+            });
+
+            // Textos descritivos para as estrelas
+            const ratingTexts = {
+                5: '⭐ Excelente',
+                4: '⭐ Muito Bom',
+                3: '⭐ Bom',
+                2: '⭐ Regular',
+                1: '⭐ Ruim'
+            };
+
+            // Atualiza o texto quando uma estrela é selecionada
+            $('input[name="Rating"]').on('change', function() {
+                const value = $(this).val();
+                $('#ratingText').text(ratingTexts[value]);
+            });
+
+            // Validação antes de enviar
+            $('#feedbackForm').on('submit', function(e) {
+                const rating = $('input[name="Rating"]:checked').val();
+                const comment = commentField.val().trim();
+
+                if (!rating) {
+                    e.preventDefault();
+                    alert('Por favor, selecione uma avaliação!');
+                    return false;
+                }
+
+                if (!comment || comment.length < 10) {
+                    e.preventDefault();
+                    alert('Por favor, escreva um comentário com pelo menos 10 caracteres!');
+                    commentField.focus();
+                    return false;
+                }
+            });
+        });
+    </script>
+}
 
 <style>
     .star-rating {
         display: flex;
         flex-direction: row-reverse;
-        justify-content: start;
-        gap: 5px;
+        justify-content: center;
+        gap: 10px;
+        font-size: 3rem;
+        margin: 10px 0;
     }
 
-        .star-rating input {
-            display: none;
-        }
+    .star-rating input {
+        display: none;
+    }
 
-        .star-rating label {
-            font-size: 30px;
-            color: #ccc;
-            cursor: pointer;
-            transition: color 0.2s ease;
-        }
+    .star-rating label {
+        color: #ddd;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
 
-            .star-rating label:hover,
-            .star-rating label:hover ~ label {
-                color: #ffc107;
-            }
+    .star-rating label:hover,
+    .star-rating label:hover ~ label {
+        color: #ffc107;
+        transform: scale(1.1);
+    }
 
-        .star-rating input:checked ~ label {
-            color: #ffc107;
-        }
+    .star-rating input:checked ~ label {
+        color: #ffc107;
+    }
+
+    .card {
+        border-radius: 15px;
+        border: none;
+    }
+
+    .card-header {
+        border-radius: 15px 15px 0 0 !important;
+        padding: 1.5rem;
+    }
+
+    .btn-success {
+        background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        border: none;
+        padding: 12px 20px;
+    }
+
+    .btn-success:hover {
+        background: linear-gradient(135deg, #218838 0%, #1aa179 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+    }
+
+    textarea.form-control {
+        resize: vertical;
+        min-height: 100px;
+    }
+
+    textarea.form-control:focus {
+        border-color: #28a745;
+        box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+    }
 </style>

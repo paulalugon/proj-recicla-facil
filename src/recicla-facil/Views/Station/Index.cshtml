@@ -3,77 +3,116 @@
     ViewData["Title"] = "Pontos de Coleta";
 }
 
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <h2><i class="bi bi-geo-alt text-success"></i> Pontos de Coleta</h2>
-    @if (Context.Session.GetString("UserType") == "ONG")
+@functions {
+    // Helper para mapear nomes de materiais para as classes CSS do search.css
+    private string GetMaterialClass(string materialName)
     {
-        <a href="@Url.Action("Create", "Station")" class="btn btn-success"><i class="bi bi-plus-circle"></i> Novo Ponto</a>
+        switch (materialName.ToLower())
+        {
+            case "plástico":
+                return "plastic";
+            case "papel":
+                return "paper";
+            case "vidro":
+                return "glass";
+            case "metal":
+                return "metal";
+            // Adicione outros mapeamentos conforme necessário
+            default:
+                return ""; // Classe padrão ou vazia
+        }
     }
-</div>
+}
 
-<div class="card shadow-sm mb-4">
-    <div class="card-body">
-        <form method="get" class="row g-3">
-            <div class="col-md-5">
-                <input type="text" class="form-control" name="city" placeholder="🔍 Buscar por cidade" value="@Context.Request.Query["city"]">
-            </div>
-            <div class="col-md-5">
-                <select class="form-select" name="materialId">
+<main class="container">
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+        <h1><i class="fas fa-map-marker-alt" style="color: var(--primary-color);"></i> Pontos de Coleta</h1>
+        @if (Context.Session.GetString("UserType") == "ONG")
+        {
+            <a href="@Url.Action("Create", "Station")" class="btn btn-primary" style="margin-bottom: 0;"><i class="fas fa-plus-circle"></i> Novo Ponto</a>
+        }
+    </div>
+    <p class="subtitle">Gerencie ou encontre todos os pontos de coleta cadastrados.</p>
+
+    <form method="get">
+        <div class="search-bar">
+            <input type="text" name="city" placeholder="Buscar por cidade, bairro ou nome do ponto..." value="@Context.Request.Query["city"]">
+            <i class="fas fa-search search-icon"></i>
+        </div>
+
+        <div class="filters">
+            <div class="filter-group">
+                <span class="filter-label" style="min-width: 100px;">Materiais:</span>
+                <select class="filter-btn" name="materialId" style="border-radius: 8px; padding: 8px 16px; min-width: 200px;">
                     <option value="">Todos os materiais</option>
                     @foreach (var material in ViewBag.Materials as List<Material>)
                     {
-                        <option value="@material.Id">@material.Name</option>
+                        bool isSelected = Context.Request.Query["materialId"] == material.Id.ToString();
+                        <option value="@material.Id" selected="@isSelected">@material.Name</option>
                     }
                 </select>
-            </div>
-            <div class="col-md-2">
-                <button type="submit" class="btn btn-primary w-100"><i class="bi bi-search"></i> Filtrar</button>
-            </div>
-        </form>
-    </div>
-</div>
 
-@if (Model.Any())
-{
-    <div class="row">
-        @foreach (var station in Model)
-        {
-            <div class="col-md-6 mb-4">
-                <div class="card h-100 shadow-sm">
-                    <div class="card-body">
-                        <h5 class="card-title text-success"><i class="bi bi-geo-alt-fill"></i> @station.Name</h5>
-                        <p class="card-text mb-2">
-                            <i class="bi bi-house"></i> <strong>Endereço:</strong> @station.Address.Street, @station.Address.Number - @station.Address.Neighborhood<br>
-                            <i class="bi bi-map"></i> <strong>Cidade:</strong> @station.Address.City - @station.Address.State<br>
-                            <i class="bi bi-building"></i> <strong>Organização:</strong> @station.Organization.Name<br>
-                            @if (station.Phone != null)
+                <button type="submit" class="btn btn-primary" style="margin-left: 1rem;"><i class="fas fa-filter"></i> Filtrar</button>
+            </div>
+        </div>
+    </form>
+
+
+    @if (Model.Any())
+    {
+        <div class="collection-points-list">
+            @foreach (var station in Model)
+            {
+                <div class="card">
+                    <div class="card-header">
+                        <h2>@station.Name</h2>
+                        <div class="card-buttons">
+                            @if (ViewBag.userType != "ONG")
                             {
-                                <i class="bi bi-telephone"></i> <strong>Telefone:</strong> @station.Phone<br>
+                                <a href="@Url.Action("Create", "Collection", new { stationId = station.Id })" class="btn btn-primary">
+                                    <i class="fas fa-plus-circle"></i> Registrar Coleta
+                                </a>
                             }
-                            <i class="bi bi-recycle"></i> <strong>Materiais:</strong> 
-                            @if (station.Materials != null && station.Materials.Any())
-                            {
-                                @string.Join(", ", station.Materials.Select(m => m.Material.Name))
-                            }
-                        </p>
-                        <div class="d-grid gap-2">
-                            <a href="@Url.Action("Details", "Station", new { id = station.Id })" class="btn btn-info btn-sm">
-                                <i class="bi bi-info-circle"></i> Ver Detalhes
+                            <a href="@Url.Action("Details", "Station", new { id = station.Id })" class="btn btn-secondary">
+                                <i class="fas fa-info-circle"></i> Ver Detalhes
                             </a>
-                             @if (ViewBag.userType != "ONG")
-                            {
-                            <a href="@Url.Action("Create", "Collection", new { stationId = station.Id })" class="btn btn-success btn-sm">
-                                <i class="bi bi-plus-circle"></i> Registrar Coleta
-                            </a>
-                            }
                         </div>
                     </div>
+                    <div class="card-body">
+                        <p>
+                            <i class="fas fa-house"></i> <strong>Endereço:</strong> @station.Address.Street, @station.Address.Number - @station.Address.Neighborhood
+                        </p>
+                        <p>
+                            <i class="fas fa-map"></i> <strong>Cidade:</strong> @station.Address.City - @station.Address.State
+                        </p>
+                        <p>
+                            <i class="fas fa-building"></i> <strong>Organização:</strong> @station.Organization.Name
+                        </p>
+                        @if (station.Phone != null)
+                        {
+                            <p><i class="fas fa-phone"></i> <strong>Telefone:</strong> @station.Phone</p>
+                        }
+                    </div>
+                    @if (station.Materials != null && station.Materials.Any())
+                    {
+                        <div class="card-footer">
+                            @foreach (var material in station.Materials)
+                            {
+                                <span class="material-tag @GetMaterialClass(material.Material.Name)">
+                                    @material.Material.Name
+                                </span>
+                            }
+                        </div>
+                    }
                 </div>
-            </div>
-        }
-    </div>
-}
-else
-{
-    <div class="alert alert-info"><i class="bi bi-info-circle"></i> Nenhum ponto de coleta encontrado.</div>
-}
+            }
+        </div>
+    }
+    else
+    {
+        <div style="text-align: center; margin-top: 3rem;">
+            <p class="subtitle">Nenhum ponto de coleta encontrado com os filtros aplicados.</p>
+        </div>
+    }
+</main>

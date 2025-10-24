@@ -1,5 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
+using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 
 namespace recicla_facil.Models
 {
@@ -12,13 +14,14 @@ namespace recicla_facil.Models
         public int GarbageCollectionId { get; set; }
 
         [ForeignKey("GarbageCollectionId")]
+         [ValidateNever]
         public GarbageCollection GarbageCollection { get; set; }
 
-      
         [Required]
         public int UserId { get; set; }
 
         [ForeignKey("UserId")]
+         [ValidateNever]
         public User User { get; set; }
 
         [Required]

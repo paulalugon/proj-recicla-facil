@@ -37,7 +37,6 @@
                         @Html.AntiForgeryToken()
                         
                         <input type="hidden" asp-for="GarbageCollectionId" />
-                        <input type="hidden" asp-for="UserId" />
 
                         <div class="mb-4">
                             <label class="form-label fw-bold">
@@ -97,8 +96,6 @@
 </div>
 
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
-    
     <script>
         $(document).ready(function() {
             // Contador de caracteres

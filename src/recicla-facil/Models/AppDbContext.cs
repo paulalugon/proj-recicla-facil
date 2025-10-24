@@ -13,6 +13,8 @@ namespace recicla_facil.Models
         public DbSet<GarbageCollection> GarbageCollections { get; set; }
         public DbSet<GarbageCollectionMaterial> GarbageCollectionMaterials { get; set; }
         public DbSet<GarbageCollectionFeedback> GarbageCollectionFeedbacks { get; set; }
+        
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);

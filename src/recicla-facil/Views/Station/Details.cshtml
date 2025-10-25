@@ -52,6 +52,12 @@
                     <i class="bi bi-plus-circle"></i> Registrar Coleta
                 </a>
             }
+            @if (ViewBag.IsOwner == true)
+            {
+                <a href="@Url.Action("Edit", "Station", new { id = Model.Id })" class="btn btn-primary">
+                    <i class="bi bi-pencil"></i> Editar Ponto
+                </a>
+            }
             <a href="@Url.Action("Index", "Station")" class="btn btn-secondary">
                 <i class="bi bi-arrow-left"></i> Voltar
             </a>

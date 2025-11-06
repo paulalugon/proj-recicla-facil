@@ -22,7 +22,8 @@ O Recicla Fácil utiliza wireframes como uma etapa fundamental no desenvolviment
 
 ### Tela de Login - Pessoa Jurídica e Pessoa Física. 
 RF-02 O sistema deve permitir que o usuário faça login e logout.  
-![Login Pessoa Física/Jurídica](img/wireframes/tela_login_PF_PJ.png)
+![Login Pessoa Física](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-2-e2-projeto-int-t4-ads-2025-2-recicla-facil/blob/UpdateLogin/docs/wireframes/Login_PF.png)
+![Login Pessoa Jurídica](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-2-e2-projeto-int-t4-ads-2025-2-recicla-facil/blob/UpdateLogin/docs/wireframes/Login_PJ.png)
 
 ### Tela de Cadastro e Edição de Pontos de Coletas. 
 RF-07 O sistema deve permitir que o funcionário da ONG gerencie as informações sobre pontos de coleta.  
@@ -50,7 +51,8 @@ RF-10 O sistema deve exibir um ranking geral de usuários.
 
 ### Tela de Cadastro - Pessoa Física e Pessoa Jurídica. 
 RF-01 O sistema deve permitir o cadastro de usuários (Pessoa Física, Pessoa Jurídica).
-![Tela de Cadastro](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-2-e2-projeto-int-t4-ads-2025-2-recicla-facil/blob/WireramesUpdate/docs/wireframes/tela_cadastro_PF_PJ.png)
+![Tela de Cadastro PF](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-2-e2-projeto-int-t4-ads-2025-2-recicla-facil/blob/UpdateLogin/docs/wireframes/cadastro_PF.png)
+![Tela de Cadastro PJ](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-2-e2-projeto-int-t4-ads-2025-2-recicla-facil/blob/UpdateLogin/docs/wireframes/cadastro_PJ.png)
 
 ### Tela Inicial do Usuário. 
 RF-06 O sistema deve permitir que o usuário consulte um histórico detalhado de coletas.  

@@ -20,7 +20,8 @@
 
 **Dados de entrada:**  
 - Pessoa Física: Nome completo, CPF, e-mail, senha e endereço.  
-- Pessoa Jurídica: Razão social, CNPJ, e-mail, senha e endereço.  
+- Pessoa Jurídica: Razão social, CNPJ, e-mail, senha e endereço. 
+- Pessoa Jurídica ONG: Razão social, CNPJ, e-mail, senha e endereço.  
 - Concordar com os termos de uso.  
 
 **Resultado esperado (RE):** O sistema deve exibir uma mensagem confirmando o cadastro realizado com sucesso e salvar os dados do usuário no sistema.  

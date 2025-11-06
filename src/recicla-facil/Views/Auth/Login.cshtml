@@ -1,31 +1,228 @@
 @{
     ViewData["Title"] = "Login";
+    Layout = "_LayoutAuth";
 }
 
-<div class="row justify-content-center">
-    <div class="col-md-5">
-        <div class="card shadow-lg">
-            <div class="card-header text-center">
-                <h3><i class="bi bi-box-arrow-in-right"></i> Login</h3>
+<div class="container-fluid" style="max-width: 1200px;">
+    <div class="row align-items-center min-vh-100">
+
+        <!-- LADO ESQUERDO - Logo -->
+        <div class="col-lg-5 d-flex flex-column align-items-center justify-content-center p-5">
+            <!-- Logo da empresa -->
+            <div class="logo-container mb-4">
+                <img src="~/images/Logo_Recicla_Facil.jpeg" alt="Logo Recicla Fácil" class="logo-image">
             </div>
+        </div>
+
+        <!-- LADO DIREITO - Formulário -->
+        <div class="col-lg-7 p-4">
             <div class="card-body p-4">
-                @if (ViewBag.Error != null)
-                {
-                    <div class="alert alert-danger"><i class="bi bi-exclamation-triangle"></i> @ViewBag.Error</div>
-                }
-                <form method="post" asp-controller="Auth" asp-action="Login">
-                    <div class="mb-3">
-                        <label for="email" class="form-label"><i class="bi bi-envelope"></i> Email</label>
-                        <input type="email" class="form-control" id="email" name="email" placeholder="seu@email.com" required>
+
+                <!-- Título do formulário -->
+                <div class="mb-4 text-center">
+                    <h4 class="text-muted mb-3">Faça login para continuar</h4>
+                </div>
+
+                <!-- Card -->
+                <div class="card shadow-sm rounded-4">
+                    <div class="card-body p-4">
+
+                        <!-- Exibição de Erros -->
+                        @if (ViewBag.Error != null)
+                        {
+                            <div class="alert alert-danger border-0 rounded-3 mb-4">
+                                <i class="bi bi-exclamation-triangle me-2"></i>@ViewBag.Error
+                            </div>
+                        }
+
+                        @if (TempData["Success"] != null)
+                        {
+                            <div class="alert alert-success border-0 rounded-3 mb-4">
+                                <i class="bi bi-check-circle me-2"></i>@TempData["Success"]
+                            </div>
+                        }
+
+                        <!-- Seletor de Tipo de Pessoa -->
+                        <div class="btn-group d-flex mb-4" role="group">
+                            <button type="button" id="pfBtn" class="btn btn-success text-white flex-fill">Pessoa Física</button>
+                            <button type="button" id="pjBtn" class="btn btn-outline-success flex-fill">Pessoa Jurídica</button>
+                        </div>
+
+                        <!-- Formulário -->
+                        <form method="post" asp-controller="Auth" asp-action="Login" id="loginForm">
+
+                            <!-- Campo oculto para tipo de usuário -->
+                            <input type="hidden" id="userType" name="userType" value="PF">
+
+                            <div class="mb-3">
+                                <label id="emailLabel" for="email" class="form-label fw-medium">
+                                    <i class="bi bi-envelope me-1"></i>Email ou CPF
+                                </label>
+                                <input type="text"
+                                       id="email"
+                                       name="email"
+                                       placeholder="Digite seu email ou CPF"
+                                       class="form-control form-control-lg"
+                                       required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="password" class="form-label fw-medium">
+                                    <i class="bi bi-lock me-1"></i>Senha
+                                </label>
+                                <div class="position-relative">
+                                    <input type="password"
+                                           id="password"
+                                           name="password"
+                                           placeholder="Digite sua senha"
+                                           class="form-control form-control-lg pe-5"
+                                           required>
+                                    <button type="button"
+                                            id="togglePassword"
+                                            class="btn btn-link position-absolute end-0 top-50 translate-middle-y me-2 p-0 border-0 text-muted">
+                                        <i class="bi bi-eye" id="toggleIcon"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Lembrar-me e Esqueci a senha -->
+                            <div class="d-flex align-items-center justify-content-between mb-4">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="rememberMe" name="rememberMe">
+                                    <label class="form-check-label" for="rememberMe">
+                                        Lembrar-me
+                                    </label>
+                                </div>
+                                <a href="@Url.Action("ForgotPassword", "Auth")" class="text-success fw-medium text-decoration-none">
+                                    Esqueci minha senha
+                                </a>
+                            </div>
+
+                            <!-- Botão de Login -->
+                            <button type="submit" class="btn btn-success w-100 py-2 fw-semibold mb-4" id="submitBtn">
+                                <span id="submitText">
+                                    <i class="bi bi-box-arrow-in-right me-2"></i>Entrar
+                                </span>
+                                <span id="submitSpinner" class="d-none">
+                                    <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                                    Entrando...
+                                </span>
+                            </button>
+
+                            <!-- Link para cadastro -->
+                            <p class="text-center mb-0">
+                                Ainda não tem uma conta? <a href="@Url.Action("Register", "Auth")" class="text-success fw-semibold">Criar conta</a>
+                            </p>
+                        </form>
+
+                        <!-- Informações adicionais -->
+                        <div class="text-center mt-4 small text-muted">
+                            <p class="mb-1">Ao fazer login, você concorda com nossos</p>
+                            <a href="#" class="text-success text-decoration-none">Termos de Uso</a> e
+                            <a href="#" class="text-success text-decoration-none">Política de Privacidade</a>
+                        </div>
                     </div>
-                    <div class="mb-3">
-                        <label for="password" class="form-label"><i class="bi bi-lock"></i> Senha</label>
-                        <input type="password" class="form-control" id="password" name="password" placeholder="••••••••" required>
-                    </div>
-                    <button type="submit" class="btn btn-success w-100 mb-2"><i class="bi bi-box-arrow-in-right"></i> Entrar</button>
-                    <a href="@Url.Action("Register", "Auth")" class="btn btn-outline-primary w-100"><i class="bi bi-person-plus"></i> Criar Conta</a>
-                </form>
+                </div>
             </div>
         </div>
     </div>
 </div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elementos do DOM
+            const pfBtn = document.getElementById('pfBtn');
+            const pjBtn = document.getElementById('pjBtn');
+            const emailLabel = document.getElementById('emailLabel');
+            const emailInput = document.getElementById('email');
+            const userTypeInput = document.getElementById('userType');
+            const togglePassword = document.getElementById('togglePassword');
+            const passwordInput = document.getElementById('password');
+            const toggleIcon = document.getElementById('toggleIcon');
+
+            // Alternância entre Pessoa Física e Jurídica
+            pfBtn.addEventListener('click', function() {
+                // Atualizar botões de estilo
+                pfBtn.classList.add('btn-success', 'text-white');
+                pfBtn.classList.remove('btn-outline-success');
+                pjBtn.classList.add('btn-outline-success');
+                pjBtn.classList.remove('btn-success', 'text-white');
+
+                // Atualizar label e placeholder
+                emailLabel.innerHTML = '<i class="bi bi-envelope me-1"></i>Email ou CPF';
+                emailInput.placeholder = 'Digite seu email ou CPF';
+                userTypeInput.value = 'PF';
+
+                // Limpar campo
+                emailInput.value = '';
+            });
+
+            pjBtn.addEventListener('click', function() {
+                // Atualizar botões de estilo
+                pjBtn.classList.add('btn-success', 'text-white');
+                pjBtn.classList.remove('btn-outline-success');
+                pfBtn.classList.add('btn-outline-success');
+                pfBtn.classList.remove('btn-success', 'text-white');
+
+                // Atualizar label e placeholder
+                emailLabel.innerHTML = '<i class="bi bi-envelope me-1"></i>Email ou CNPJ';
+                emailInput.placeholder = 'Digite seu email ou CNPJ';
+                userTypeInput.value = 'PJ';
+
+                // Limpar campo
+                emailInput.value = '';
+            });
+
+            // Toggle de visualização da senha
+            togglePassword.addEventListener('click', function() {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+
+                // Trocar ícone
+                if (type === 'text') {
+                    toggleIcon.className = 'bi bi-eye-slash';
+                } else {
+                    toggleIcon.className = 'bi bi-eye';
+                }
+            });
+
+            // Máscara automática para CPF/CNPJ
+            emailInput.addEventListener('input', function() {
+                let value = this.value.replace(/\D/g, ''); // Remove caracteres não numéricos
+
+                // Só aplica máscara se parecer ser CPF/CNPJ (só números)
+                if (/^\d/.test(this.value)) {
+                    if (userTypeInput.value === 'PF' && value.length <= 11) {
+                        // Máscara CPF: 000.000.000-00
+                        value = value.replace(/(\d{3})(\d)/, '$1.$2');
+                        value = value.replace(/(\d{3})(\d)/, '$1.$2');
+                        value = value.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+                    } else if (userTypeInput.value === 'PJ' && value.length <= 14) {
+                        // Máscara CNPJ: 00.000.000/0000-00
+                        value = value.replace(/(\d{2})(\d)/, '$1.$2');
+                        value = value.replace(/(\d{3})(\d)/, '$1.$2');
+                        value = value.replace(/(\d{3})(\d)/, '$1/$2');
+                        value = value.replace(/(\d{4})(\d{1,2})$/, '$1-$2');
+                    }
+                    this.value = value;
+                }
+            });
+
+            // Animação de loading no submit
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                const submitBtn = document.getElementById('submitBtn');
+                const submitText = document.getElementById('submitText');
+                const submitSpinner = document.getElementById('submitSpinner');
+
+                // Mostrar loading
+                submitText.classList.add('d-none');
+                submitSpinner.classList.remove('d-none');
+                submitBtn.disabled = true;
+
+                // Se houver erro, o loading será removido automaticamente no reload da página
+                // Se o login for bem-sucedido, o usuário será redirecionado
+            });
+        });
+    </script>
+}

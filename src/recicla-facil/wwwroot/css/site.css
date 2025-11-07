@@ -1,6 +1,8 @@
-/* ========== RECICLA FÁCIL - CSS CUSTOMIZADO ========== */
+/* ========== RECICLA FÁCIL - CSS UNIFICADO ========== */
 
-/* Variáveis de Cores */
+/* =========================
+   VARIÁVEIS DE CORES
+========================= */
 :root {
     --primary-green: #28a745;
     --dark-green: #218838;
@@ -13,86 +15,21 @@
     --gray-dark: #343a40;
     --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     --shadow-hover: 0 6px 12px rgba(0, 0, 0, 0.15);
+
+    /* Extras do segundo arquivo */
     --auth-bg: #f5f7fa;
     --auth-card-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
     --auth-input-border: #e0e0e0;
     --auth-text-muted: #6c757d;
 }
 
-/* Reset e Base */
+/* =========================
+   RESET E BASE
+========================= */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-}
-
-/* Estilos para páginas de autenticação - Logo */
-.logo-container {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.logo-image {
-    max-width: 450px; 
-    max-height: 450px; 
-    width: auto;
-    height: auto;
-    border-radius: 15px;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
-}
-
-.brand-name {
-    font-size: 32px;
-    font-weight: bold;
-    color: #28a745;
-    letter-spacing: 2px;
-    margin: 0;
-    font-family: 'Arial', sans-serif;
-    text-align: center;
-}
-
-/* Responsividade */
-@media (max-width: 991px) {
-    .logo-image {
-        max-width: 320px;
-        max-height: 320px;
-    }
-
-    .brand-name {
-        font-size: 28px;
-    }
-}
-
-/* Estilos para os botões de tipo de atuação */
-.btn-check:checked + .btn-outline-success {
-    background-color: #28a745;
-    border-color: #28a745;
-    color: white;
-}
-
-.btn-outline-success:hover {
-    background-color: #28a745;
-    border-color: #28a745;
-    color: white;
-}
-
-.btn-group .btn {
-    border-radius: 8px !important;
-    margin: 0 2px;
-    font-weight: 500;
-    transition: all 0.3s ease !important;
-}
-
-@media (max-width: 768px) {
-    .logo-image {
-        max-width: 220px;
-        max-height: 220px;
-    }
-
-    .brand-name {
-        font-size: 24px;
-    }
 }
 
 html {
@@ -104,15 +41,66 @@ body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     line-height: 1.6;
     color: #333;
-    background-color: #f5f7fa;
+    background-color: var(--auth-bg);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
 }
 
-/* Navbar Estilizada */
+/* =========================
+   LOGO E AUTENTICAÇÃO
+========================= */
+.logo-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-image {
+    max-width: 450px;
+    max-height: 450px;
+    width: auto;
+    height: auto;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.brand-name {
+    font-size: 32px;
+    font-weight: bold;
+    color: var(--primary-green);
+    letter-spacing: 2px;
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    text-align: center;
+}
+
+/* Responsividade logo */
+@media (max-width: 991px) {
+    .logo-image {
+        max-width: 320px;
+        max-height: 320px;
+    }
+    .brand-name {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 768px) {
+    .logo-image {
+        max-width: 220px;
+        max-height: 220px;
+    }
+    .brand-name {
+        font-size: 24px;
+    }
+}
+
+/* =========================
+   NAVBAR
+========================= */
 .navbar {
-    background: linear-gradient(135deg, var(--primary-green) 0%, var(--dark-green) 100%) !important;
+    background: linear-gradient(135deg, var(--primary-green), var(--dark-green)) !important;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
     padding: 1rem 0;
 }
@@ -132,8 +120,8 @@ body {
     color: rgba(255, 255, 255, 0.9) !important;
     font-weight: 500;
     padding: 0.5rem 1rem !important;
-    transition: all 0.3s ease;
     border-radius: 5px;
+    transition: all 0.3s ease;
 }
 
 .nav-link:hover {
@@ -142,23 +130,78 @@ body {
     transform: translateY(-2px);
 }
 
-
-
-/* Container Principal */
-main.container {
-    flex: 1;
-    padding: 2rem 15px;
-    max-width: 1200px;
+/* =========================
+   BOTÕES E GRUPOS
+========================= */
+.btn-group .btn {
+    border-radius: 8px !important;
+    margin: 0 2px;
+    font-weight: 500;
+    transition: all 0.3s ease !important;
 }
 
-/* Cards Melhorados */
+.btn-check:checked + .btn-outline-success,
+.btn-outline-success:hover {
+    background-color: var(--primary-green);
+    border-color: var(--primary-green);
+    color: white;
+}
+
+.btn {
+    border-radius: 8px;
+    padding: 0.6rem 1.5rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border: none;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #28a745, #218838);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #dc3545, #c82333);
+}
+
+.btn-warning {
+    background: linear-gradient(135deg, #ffc107, #e0a800);
+    color: #333;
+}
+
+.btn-info {
+    background: linear-gradient(135deg, #17a2b8, #138496);
+}
+
+.btn-sm {
+    padding: 0.4rem 1rem;
+    font-size: 0.875rem;
+}
+
+.btn-lg {
+    padding: 0.8rem 2rem;
+    font-size: 1.1rem;
+}
+
+/* =========================
+   CARDS
+========================= */
 .card {
     border: none;
     border-radius: 15px;
     box-shadow: var(--shadow);
-    transition: all 0.3s ease;
-    overflow: hidden;
     background: white;
+    overflow: hidden;
+    transition: all 0.3s ease;
     margin-bottom: 1.5rem;
 }
 
@@ -168,7 +211,7 @@ main.container {
 }
 
 .card-header {
-    background: linear-gradient(135deg, var(--primary-green) 0%, var(--dark-green) 100%);
+    background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
     color: white;
     font-weight: bold;
     border: none;
@@ -185,87 +228,13 @@ main.container {
     margin-bottom: 1rem;
 }
 
-/* Cards Coloridos */
-.card.bg-success,
-.card.bg-primary,
-.card.bg-warning,
-.card.bg-info,
-.card.bg-danger {
-    border: none;
-    color: white;
-}
-
-.card.bg-success {
-    background: linear-gradient(135deg, #28a745 0%, #218838 100%) !important;
-}
-
-.card.bg-primary {
-    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%) !important;
-}
-
-.card.bg-warning {
-    background: linear-gradient(135deg, #ffc107 0%, #e0a800 100%) !important;
-}
-
-.card.bg-info {
-    background: linear-gradient(135deg, #17a2b8 0%, #138496 100%) !important;
-}
-
-.card.bg-danger {
-    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%) !important;
-}
-
-/* Botões Estilizados */
-.btn {
-    border-radius: 8px;
-    padding: 0.6rem 1.5rem;
-    font-weight: 500;
-    transition: all 0.3s ease;
-    border: none;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-.btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-}
-
-.btn-success {
-    background: linear-gradient(135deg, #28a745 0%, #218838 100%);
-}
-
-.btn-primary {
-    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
-}
-
-.btn-danger {
-    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
-}
-
-.btn-warning {
-    background: linear-gradient(135deg, #ffc107 0%, #e0a800 100%);
-    color: #333;
-}
-
-.btn-info {
-    background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
-}
-
-.btn-sm {
-    padding: 0.4rem 1rem;
-    font-size: 0.875rem;
-}
-
-.btn-lg {
-    padding: 0.8rem 2rem;
-    font-size: 1.1rem;
-}
-
-/* Formulários */
+/* =========================
+   FORMULÁRIOS
+========================= */
 .form-control,
 .form-select {
     border-radius: 8px;
-    border: 2px solid #e0e0e0;
+    border: 2px solid var(--auth-input-border);
     padding: 0.75rem;
     transition: all 0.3s ease;
 }
@@ -279,47 +248,44 @@ main.container {
 .form-label {
     font-weight: 600;
     color: #555;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.25rem !important;
 }
 
-/* Alertas */
+.form-check-input:checked {
+    background-color: var(--primary-green);
+    border-color: var(--primary-green);
+}
+
+/* =========================
+   TABELAS, ALERTAS, BADGES
+========================= */
 .alert {
     border-radius: 10px;
-    border: none;
     padding: 1rem 1.5rem;
     box-shadow: var(--shadow);
-    margin-bottom: 1.5rem;
+    border: none;
 }
 
 .alert-success {
-    background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+    background: linear-gradient(135deg, #d4edda, #c3e6cb);
     color: #155724;
 }
 
 .alert-danger {
-    background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+    background: linear-gradient(135deg, #f8d7da, #f5c6cb);
     color: #721c24;
 }
 
 .alert-info {
-    background: linear-gradient(135deg, #d1ecf1 0%, #bee5eb 100%);
+    background: linear-gradient(135deg, #d1ecf1, #bee5eb);
     color: #0c5460;
 }
 
 .alert-warning {
-    background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+    background: linear-gradient(135deg, #fff3cd, #ffeaa7);
     color: #856404;
 }
 
-/* Badges */
-.badge {
-    padding: 0.5rem 1rem;
-    border-radius: 20px;
-    font-weight: 500;
-    font-size: 0.875rem;
-}
-
-/* Tabelas */
 .table {
     background: white;
     border-radius: 10px;
@@ -328,26 +294,15 @@ main.container {
 }
 
 .table thead {
-    background: linear-gradient(135deg, var(--primary-green) 0%, var(--dark-green) 100%);
+    background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
     color: white;
 }
 
-.table-striped tbody tr:nth-of-type(odd) {
-    background-color: rgba(0, 0, 0, 0.02);
-}
-
-.table-hover tbody tr:hover {
-    background-color: rgba(40, 167, 69, 0.05);
-}
-
-.table-responsive {
-    border-radius: 10px;
-    box-shadow: var(--shadow);
-}
-
-/* Hero Section */
+/* =========================
+   HERO SECTION E ESTATÍSTICAS
+========================= */
 .hero-section {
-    background: linear-gradient(135deg, var(--primary-green) 0%, var(--dark-green) 100%);
+    background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
     color: white;
     padding: 3rem 0;
     border-radius: 15px;
@@ -360,31 +315,37 @@ main.container {
     margin-bottom: 1rem;
 }
 
-.lead {
-    font-size: 1.25rem;
-    margin-bottom: 2rem;
-}
-
-/* Stats Cards */
 .stats-card {
     text-align: center;
     padding: 2rem;
 }
 
-.stats-card h2 {
-    font-size: 3rem;
-    font-weight: bold;
-    margin: 1rem 0;
+/* =========================
+   DICAS DE RECICLAGEM
+========================= */
+.dicas-reciclagem {
+    background: var(--gray-light);
+    border-radius: 15px;
+    padding: 1.75rem 1rem;
+    box-shadow: var(--shadow);
 }
 
-.stats-card h5 {
-    color: rgba(255, 255, 255, 0.9);
-    font-weight: 500;
+.dicas-reciclagem .card {
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    transition: transform .2s ease, box-shadow .2s ease;
 }
 
-/* Footer */
+.dicas-reciclagem .card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+}
+
+/* =========================
+   FOOTER
+========================= */
 .footer {
-    background: linear-gradient(135deg, var(--gray-dark) 0%, #212529 100%);
+    background: linear-gradient(135deg, var(--gray-dark), #212529);
     color: rgba(255, 255, 255, 0.7);
     padding: 2rem 0;
     text-align: center;
@@ -392,81 +353,11 @@ main.container {
     box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
 }
 
-.footer strong {
-    color: white;
-}
-
-/* Ranking Especial */
-.ranking-podium {
-    background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
-    font-weight: bold;
-}
-
-.ranking-gold {
-    font-size: 2rem;
-}
-
-.ranking-silver {
-    font-size: 1.5rem;
-}
-
-.ranking-bronze {
-    font-size: 1.2rem;
-}
-
-/* Animações */
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.fade-in {
-    animation: fadeIn 0.5s ease;
-}
-
-/* Loading Spinner */
-.spinner-border-sm {
-    width: 1rem;
-    height: 1rem;
-    border-width: 0.125em;
-}
-
-/* Responsividade */
-@media (max-width: 768px) {
-    .navbar-brand {
-        font-size: 1.2rem;
-    }
-    
-    .display-4 {
-        font-size: 2rem;
-    }
-    
-    .stats-card h2 {
-        font-size: 2rem;
-    }
-    
-    .card {
-        margin-bottom: 1rem;
-    }
-    
-    main.container {
-        padding: 1rem 10px;
-    }
-}
-
-/* Utilidades */
+/* =========================
+   UTILITÁRIOS E AJUSTES
+========================= */
 .text-green {
     color: var(--primary-green) !important;
-}
-
-.bg-light-green {
-    background-color: var(--light-green) !important;
 }
 
 .rounded-lg {
@@ -481,262 +372,38 @@ main.container {
     box-shadow: var(--shadow-hover) !important;
 }
 
-/* Melhorias de Acessibilidade */
+section {
+    margin-bottom: 3rem;
+}
+
+/* =========================
+   ANIMAÇÕES E RESPONSIVIDADE
+========================= */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease;
+}
+
+@media (max-width: 768px) {
+    .navbar-brand { font-size: 1.2rem; }
+    .display-4 { font-size: 2rem; }
+    .stats-card h2 { font-size: 2rem; }
+}
+
+/* =========================
+   PRINT E ACESSIBILIDADE
+========================= */
+@media print {
+    .navbar, .footer, .btn { display: none; }
+}
+
 .btn:focus,
 .form-control:focus,
 .form-select:focus {
     outline: 3px solid rgba(40, 167, 69, 0.3);
     outline-offset: 2px;
-}
-
-/* Print Styles */
-@media print {
-    .navbar,
-    .footer,
-    .btn {
-        display: none;
-    }
-}
-
-/* Ícones Emoji */
-.icon-emoji {
-    font-size: 1.5rem;
-    margin-right: 0.5rem;
-}
-
-/* Form Check Customizado */
-.form-check-input:checked {
-    background-color: var(--primary-green);
-    border-color: var(--primary-green);
-}
-
-/* Link Styles */
-a {
-    color: var(--primary-green);
-    text-decoration: none;
-    transition: color 0.3s ease;
-}
-
-a:hover {
-    color: var(--dark-green);
-    text-decoration: underline;
-}
-
-/* Section Spacing */
-section {
-    margin-bottom: 3rem;
-}
-
-h1, h2, h3, h4, h5, h6 {
-    margin-bottom: 1.5rem;
-    color: var(--gray-dark);
-}
-
-/* Grid Improvements */
-.row {
-    margin-bottom: 1.5rem;
-}
-
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-    width: 10px;
-}
-
-::-webkit-scrollbar-track {
-    background: #f1f1f1;
-}
-
-::-webkit-scrollbar-thumb {
-    background: var(--primary-green);
-    border-radius: 5px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-    background: var(--dark-green);
-}
-
-.form-row-spacing {
-    margin-top: 0.5rem !important;
-}
-
-/* Reduz o espaçamento entre labels e inputs */
-.form-label {
-    margin-bottom: 0.25rem !important;
-}
-
-/* Reduz o espaçamento entre seções */
-.section-divider {
-    margin: 1rem 0 !important;
-}
-
-.section-title {
-    margin-bottom: 0.75rem !important;
-}
-
-/* Reduz o espaçamento dos checkboxes */
-.form-check {
-    margin-top: 0.75rem !important;
-}
-
-    .form-check + .form-check {
-        margin-top: 0.5rem !important;
-    }
-
-/* Reduz o espaçamento do botão */
-.btn-submit {
-    margin-top: 1.5rem !important;
-    font-weight: 600 !important;
-    letter-spacing: 0.5px;
-}
-
-.final-link {
-    margin-top: 0.75rem !important;
-}
-
-/* Sobrescreve o espaçamento padrão das rows no contexto de formulário */
-.card-body .row {
-    margin-bottom: 0 !important;
-}
-
-    /* Ajusta o gap vertical entre colunas em formulários */
-    .card-body .row.g-3 {
-        --bs-gutter-y: 0.5rem;
-    }
-
-/* Reduz espaçamento específico para formulários de cadastro */
-.card-body .mb-2 {
-    margin-bottom: 0.75rem !important;
-}
-
-.card-body .mb-3 {
-    margin-bottom: 1rem !important;
-}
-
-/* Espaçamento compacto para o container do título */
-.text-center.mb-2 {
-    margin-bottom: 1rem !important;
-}
-
-/* Ajuste para btn-group */
-.btn-group.mb-2 {
-    margin-bottom: 1rem !important;
-}
-
-/* ========== AJUSTES ESPECÍFICOS PARA TELA DE LOGIN ========== */
-
-/* Garante que o toggle de senha funcione corretamente */
-.form-control-password-toggle {
-    padding-right: 3rem !important;
-}
-
-/* Estilo para o botão de toggle da senha */
-.btn-link {
-    text-decoration: none !important;
-    border: none !important;
-    background: none !important;
-    box-shadow: none !important;
-}
-
-    .btn-link:hover {
-        transform: none !important;
-        box-shadow: none !important;
-    }
-
-/* Ajustes para os botões de seleção PF/PJ no login */
-.person-type-selector .btn {
-    border: none !important;
-    box-shadow: none !important;
-    transition: all 0.3s ease;
-}
-
-    .person-type-selector .btn.active {
-        background-color: var(--primary-green) !important;
-        color: white !important;
-    }
-
-    .person-type-selector .btn:not(.active) {
-        color: #6c757d;
-        background-color: transparent;
-    }
-
-        .person-type-selector .btn:not(.active):hover {
-            color: #495057;
-            background-color: rgba(40, 167, 69, 0.1);
-        }
-
-/* Garante que o fundo das páginas de auth seja consistente */
-body.auth-page {
-    background-color: #f5f7fa !important;
-}
-
-/* Melhoria no hover dos links de texto */
-.text-success.text-decoration-none:hover {
-    text-decoration: underline !important;
-    color: var(--dark-green) !important;
-}
-
-/* Garante que os ícones do Bootstrap Icons tenham o tamanho correto */
-.bi {
-    font-size: inherit;
-    line-height: 1;
-}
-
-/* Ajuste para inputs com ícones */
-.form-label .bi {
-    margin-right: 0.25rem;
-}
-
-/* Responsividade específica para a tela de login */
-@media (max-width: 991px) {
-    /* Ajusta o padding do container em telas menores */
-    .container-fluid .col-lg-7 {
-        padding: 2rem 1rem;
-    }
-
-    /* Reduz o padding do card em mobile */
-    .card-body {
-        padding: 1.5rem 1rem;
-    }
-}
-
-@media (max-width: 576px) {
-    /* Ajustes para telas muito pequenas */
-    .container-fluid .col-lg-7 {
-        padding: 1rem 0.5rem;
-    }
-
-    .card-body {
-        padding: 1rem;
-    }
-
-    /* Reduz o tamanho dos botões em mobile */
-    .btn-group .btn {
-        font-size: 0.875rem;
-        padding: 0.5rem 0.75rem;
-    }
-}
-
-/* Garante que os alertas tenham o estilo correto */
-.alert .bi {
-    margin-right: 0.5rem;
-}
-
-/* Ajuste para o campo de email/CPF/CNPJ */
-#email {
-    font-family: inherit;
-}
-
-/* Estilo para links em texto pequeno */
-.small a {
-    font-size: inherit;
-}
-
-/* Ajuste para o container principal das páginas de auth */
-.min-vh-100 {
-    min-height: 100vh !important;
-}
-
-/* Garante que o layout funcione corretamente */
-.container-fluid[style*="max-width"] {
-    margin: 0 auto;
 }

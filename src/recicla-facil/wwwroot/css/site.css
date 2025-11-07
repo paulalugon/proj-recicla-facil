@@ -613,3 +613,52 @@ h1, h2, h3, h4, h5, h6 {
 .btn-group.mb-2 {
     margin-bottom: 1rem !important;
 }
+
+/* === DICAS DE RECICLAGEM (incremento visual) === */
+.dicas-reciclagem {
+    background: var(--gray-light);
+    border-radius: 15px;
+    padding: 1.75rem 1rem;
+    box-shadow: var(--shadow);
+}
+
+    .dicas-reciclagem h3 {
+        color: var(--gray-dark);
+        margin-bottom: 0.75rem;
+    }
+
+    .dicas-reciclagem .card {
+        border: none;
+        border-radius: 15px;
+        box-shadow: var(--shadow);
+        transition: transform .2s ease, box-shadow .2s ease;
+        background: #fff;
+    }
+
+        .dicas-reciclagem .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+    .dicas-reciclagem .card-title {
+        color: var(--dark-green);
+        font-weight: 700;
+    }
+
+    .dicas-reciclagem p,
+    .dicas-reciclagem .text-muted {
+        color: #6c757d !important;
+    }
+
+    /* Espaçamento entre colunas na seção  */
+    .dicas-reciclagem .row > [class^="col-"],
+    .dicas-reciclagem .row > [class*=" col-"] {
+        margin-bottom: 1rem;
+    }
+
+/* Responsividade suave para os cards */
+@media (max-width: 991.98px) {
+    .dicas-reciclagem {
+        padding: 1.25rem .75rem;
+    }
+}

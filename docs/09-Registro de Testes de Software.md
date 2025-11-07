@@ -1,38 +1,61 @@
 # Registro de Testes de Software
 
-Este documento apresenta os resultados dos testes de software realizados na aplicação **Recicla Fácil**, incluindo evidências de execução e análise dos resultados obtidos.
-
 ## Casos de Teste Executados
 
-### CT-001: Cadastro de Usuário
+### CT-001.1: Cadastro de Usuário
 
-|    **Caso de Teste**    |                                                                              **CT-001 – Cadastro de Usuário**                                                                              |
-| :---------------------: | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
-| **Requisito Associado** |                                               RF-001 - O sistema deve permitir o cadastro de usuários (Pessoa Física, Pessoa Jurídica e ONG)                                               |
-|      **Objetivo**       |                                                   Verificar se o sistema permite cadastrar novos usuários com todos os tipos disponíveis                                                   |
-|  **Passos Executados**  | 1. Acessar a tela de cadastro<br>2. Selecionar tipo de usuário (PF)<br>3. Preencher: Nome, CPF, E-mail, Senha, Endereço completo<br>4. Aceitar termos de uso<br>5. Clicar em "Criar conta" |
-|  **Dados de Entrada**   |                     Nome: João Silva<br>CPF: 123.456.789-00<br>Email: joao@teste.com<br>Senha: senha123<br>Endereço: Rua Teste, 100, Centro, São Paulo, SP, 01000-000                      |
-| **Resultado Esperado**  |                                                                Sistema exibe mensagem de sucesso e salva os dados no banco                                                                 |
-|  **Resultado Obtido**   |                             ✅ Sistema exibiu mensagem "Cadastro realizado com sucesso!" e redirecionou para tela de login. Dados salvos corretamente no banco.                             |
-|       **Status**        |                                                                                        **APROVADO**                                                                                        |
-|     **Observações**     |                                              Validações funcionando corretamente. Sistema cria organização automaticamente quando tipo é ONG.                                              |
+|    **Caso de Teste**    |                                                                                                                     **CT-001.1 – Cadastro de Usuário (PF)**                                                                                                                     |
+| :---------------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| **Requisito Associado** |                                                                                       RF-001 - O sistema deve permitir o cadastro de usuários (Pessoa Física, Pessoa Jurídica e ONG)                                                                                        |
+|      **Objetivo**       |                                                                                           Verificar se o sistema permite cadastrar novos usuários com todos os tipos disponíveis                                                                                            |
+|  **Passos Executados**  |                        **Cadastro PF:**<br>1. Acessar a tela de cadastro<br>2. Selecionar tipo de usuário (PF)<br>3. Preencher: Nome, CPF, Telefone, E-mail, Endereço completo, Senha<br>4. Aceitar termos de uso<br>5. Clicar em "Criar conta"                        |
+|   **Dados de Entrada**  |       Nome: Teste PF<br>CPF: 123.456.789-00<br>Email: testepf@teste.com<br>Telefone:(11)98765-4321<br>Endereço: Praça da Sé, 100, Edifício Central, Sé, São Paulo, SP, 01001-000<br>Senha: testepf@teste.com       |
+|   **Vídeos do Teste**   |                                                                                            [Banco de Dados](https://drive.google.com/file/d/1dMotzaDf1r58V96Kcp9iy-s6HMjiyR3E/view?usp=sharing) [Cadastro](https://drive.google.com/file/d/1z1JXYQG-tq1v4MpHouybaHQQd_VyQNBs/view?usp=sharing)                                                                                             |
+| **Resultado Esperado**  |                                                                                                **Cadastro Bem-sucedido:** Sistema exibe mensagem de sucesso e salva os dados no banco                                                                                                 |
+|  **Resultado Obtido**   |                                   ✅ **Cadastro:** Sistema exibiu mensagem "Cadastro realizado com sucesso!" e redirecionou para tela de login. Dados salvos corretamente no banco.                                    |
+|       **Status**        |                                                                                                                                **APROVADO**                                                                                                                                 |
+|     **Observações**     |                                                                                      Validações funcionando corretamente. Sistema cria cadastro automaticamente como Pessoa Física(PF).                                                                                       |
 
----
+### CT-001.2: Cadastro de Usuário
+
+|    **Caso de Teste**    |                                                                                                                     **CT-001.2 – Cadastro de Usuário (PJ)**                                                                                                                     |
+| :---------------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| **Requisito Associado** |                                                                                       RF-001 - O sistema deve permitir o cadastro de usuários (Pessoa Física, Pessoa Jurídica e ONG)                                                                                        |
+|      **Objetivo**       |                                                                                           Verificar se o sistema permite cadastrar novos usuários com todos os tipos disponíveis                                                                                            |
+|  **Passos Executados**  | **Cadastro PJ:**<br>1. Acessar a tela de cadastro<br>2. Selecionar tipo de usuário (PJ)<br>3. Preencher: Nome, CNPJ, Selecionar área de atuação "Empresa", Telefone, E-mail, Endereço completo, Senha<br>4. Aceitar termos de uso<br>5. Clicar em "Criar conta" |
+|   **Dados de Entrada**  |  Nome: Teste PJ<br>CNPJ: 00.111.222/0001-33<br>Email: testepj@teste.com<br>Telefone:(21)3210-5432<br>Endereço: Avenida Rio Branco, 200, Andar 15, Centro, Rio de Janeiro, RJ, 20040-000<br>Senha: testepj@teste.com  |
+|   **Vídeos do Teste**   |                                                                                            [Cadastro, Login e Banco de dados](https://drive.google.com/file/d/10iyumV2RtJDTAzPYH3Q5RfwETlO-mah0/view?usp=sharing)                                                                                             |
+| **Resultado Esperado**  |                                                                                                **Cadastro Bem-sucedido:** Sistema exibe mensagem de sucesso e salva os dados no banco                                                                                                 |
+|  **Resultado Obtido**   |                                   ✅ **Cadastro:** Sistema exibiu mensagem "Cadastro realizado com sucesso!" e redirecionou para tela de login. Dados salvos corretamente no banco.                                    |
+|       **Status**        |                                                                                                                                **APROVADO**                                                                                                                                 |
+|     **Observações**     |                                                                                      Validações funcionando corretamente. Sistema cria cadastro automaticamente como Pessoa Jurídica (PJ).                                                                                       |
+
+### CT-001.3: Cadastro de Usuário
+
+|    **Caso de Teste**    |                                                                                                                    **CT-001.3 – Cadastro de Usuário (ONG)**                                                                                                                     |
+| :---------------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| **Requisito Associado** |                                                                                       RF-001 - O sistema deve permitir o cadastro de usuários (Pessoa Física, Pessoa Jurídica e ONG)                                                                                        |
+|      **Objetivo**       |                                                                                           Verificar se o sistema permite cadastrar novos usuários com todos os tipos disponíveis                                                                                            |
+|  **Passos Executados**  | **Cadastro ONG:**<br>1. Acessar a tela de cadastro<br>2. Selecionar tipo de usuário (PJ)<br>3. Preencher: Nome, CNPJ, Selecionar área de atuação "ONG", Telefone, E-mail, Endereço completo, Senha<br>4. Aceitar termos de uso<br>5. Clicar em "Criar conta" |
+|   **Dados de Entrada**  |    Nome: Teste ONG<br>CNPJ: 99.888.777/0001-66<br>Email: testeong@teste.com<br>Telefone:(31)2345-6789<br>Endereço: Rua da Paz, 50, Funcionários, Belo Horizonte, BH, 30130-100<br>Senha: testeong@teste.com    |
+|   **Vídeos do Teste**   |                                                                                            [Cadastro, Login e Banco de dados](https://drive.google.com/file/d/1e9lzjDJoO5qgSTnRldDQU2P2fac_t2LQ/view?usp=sharing)                                                                                             |
+| **Resultado Esperado**  |                                                                                                **Cadastro Bem-sucedido:** Sistema exibe mensagem de sucesso e salva os dados no banco                                                                                                 |
+|  **Resultado Obtido**   |                                   ✅ **Cadastro:** Sistema exibiu mensagem "Cadastro realizado com sucesso!" e redirecionou para tela de login. Dados salvos corretamente no banco.                                    |
+|       **Status**        |                                                                                                                                **APROVADO**                                                                                                                                 |
+|     **Observações**     |                                                                                      Validações funcionando corretamente. Sistema cria cadastro automaticamente como Pessoa Jurídica (ONG).                                                                                       |
 
 ### CT-002: Login e Logout de Usuário
 
-|    **Caso de Teste**    |                                                                                      **CT-002 – Login e Logout de Usuário**                                                                                       |
-| :---------------------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
-| **Requisito Associado** |                                                                        RF-002 - O sistema deve permitir que o usuário faça login e logout                                                                         |
-|      **Objetivo**       |                                                                                  Verificar autenticação e encerramento de sessão                                                                                  |
-|  **Passos Executados**  |                                   **Login:**<br>1. Acessar tela de login<br>2. Digitar email e senha<br>3. Clicar em "Entrar"<br><br>**Logout:**<br>4. Clicar em "Sair" no menu                                   |
-|  **Dados de Entrada**   |                                                                                     Email: joao@teste.com<br>Senha: senha123                                                                                      |
-| **Resultado Esperado**  |                            **Login:** Sistema autentica e redireciona para página inicial com menu personalizado<br>**Logout:** Sessão encerrada e redirecionamento para tela inicial                             |
+|    **Caso de Teste**    |                                                                                                                   **CT-002 – Login e Logout de Usuário**                                                                                                                    |
+| :---------------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| **Requisito Associado** |                                                                                                RF-002 - O sistema deve permitir que o usuário faça login e logout                                                                                                 |
+|      **Objetivo**       |                                                                                                           Verificar autenticação e encerramento de sessão                                                                                                            |
+|  **Passos Executados**  |                             **Login:**<br>1. Acessar tela de login<br>2. Digitar email e senha<br>3. Clicar em "Entrar"<br><br>**Logout:**<br>4. Clicar em "Sair" no menu                              |
+|   **Dados de Entrada**  | Pessoa Física: Email: testepf@teste.com<br>Senha: testepf@teste.com<br> Pessoa Jurídica: Email: testepj@teste.com<br>Senha: testepj@teste.com<br> Pessoa Jurídica (ONG): Email: testeong@teste.com<br>Senha: testeong@teste.com |
+| **Resultado Esperado**  |                        **Login:** Sistema autentica e redireciona para página inicial com menu personalizado<br>**Logout:** Sessão encerrada e redirecionamento para tela inicial                         |
 |  **Resultado Obtido**   | ✅ **Login:** Autenticação bem-sucedida, sessão criada com UserId, UserName e UserType. Menu exibido corretamente.<br>✅ **Logout:** Sessão limpa, redirecionamento correto, menu voltou ao estado não autenticado. |
-|       **Status**        |                                                                                                   **APROVADO**                                                                                                    |
-|     **Observações**     |                                                              Sistema valida credenciais corretamente e exibe mensagem de erro para dados inválidos.                                                               |
-
----
+|       **Status**        |                                                                                                                                **APROVADO**                                                                                                                                 |
+|     **Observações**     |                                                                                    Sistema valida credenciais corretamente e exibe mensagem de erro para dados inválidos.                                                                                     |
 
 ### CT-003: Visualizar e Localizar Pontos de Coleta Próximos
 

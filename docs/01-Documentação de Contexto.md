@@ -23,7 +23,7 @@ Desenvolver uma **plataforma digital interativa e gamificada** que conecte efici
 
 **Objetivos Específicos**  
 - Criar um **sistema de cadastro** para que cooperativas e ONGs possam registrar seus **pontos de coleta**, informando **endereço**, **horário de funcionamento** e os **tipos de materiais aceitos**.  
-- Desenvolver uma **ferramenta de busca** para o usuário, baseada em **CEP (Código de Endereçamento Postal)**, que lista os pontos de coleta cadastrados em **ordem de proximidade**.  
+- Desenvolver uma **ferramenta de busca** para o usuário, baseada em filtros por tipo de material e nome do ponto de coleta.  
 - Implementar um **sistema de gamificação (pontos e ranking)** para incentivar a participação contínua e **recompensar os usuários**.  
 - Fornecer um **mural de feedback** para que usuários e parceiros possam dar **sugestões** e colaborar com o **aprimoramento contínuo** da plataforma e do processo de reciclagem.  
 - Disponibilizar um **painel educativo** com **guias sobre reciclagem, logística reversa** e o **impacto ambiental e social** de cada ação.

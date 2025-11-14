@@ -123,15 +123,15 @@ namespace recicla_facil.Controllers
                 var materials = await _context.Materials.ToListAsync();
                 foreach (var entry in viewModel.MaterialPoints)
                 {
-                    if (entry.Value > 999.99m)
+                    if (entry.Value > 999)
                     {
                         var materialName = materials.FirstOrDefault(m => m.Id == entry.Key)?.Name ?? $"ID {entry.Key}";
-                        ModelState.AddModelError(string.Empty, $"A pontuação para '{materialName}' não pode exceder 999.99.");
+                        ModelState.AddModelError(string.Empty, $"A pontuação para '{materialName}' não pode exceder 999.");
                     }
-                    if (entry.Value < 0)
+                    if (entry.Value <= 0)
                     {
                         var materialName = materials.FirstOrDefault(m => m.Id == entry.Key)?.Name ?? $"ID {entry.Key}";
-                        ModelState.AddModelError(string.Empty, $"A pontuação para '{materialName}' não pode ser negativa.");
+                        ModelState.AddModelError(string.Empty, $"A pontuação para '{materialName}' não pode ser menor ou igual a 0.");
                     }
                 }
             }

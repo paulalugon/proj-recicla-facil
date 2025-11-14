@@ -85,21 +85,64 @@ namespace recicla_facil.Controllers
                 .Include(s => s.Address)
                 .Include(s => s.Organization)
                 .Include(s => s.Materials)
-                .ThenInclude(m => m.Material)
                 .FirstOrDefaultAsync(s => s.Id == id);
             if (station == null) return NotFound();
-            if (station.Organization.OwnerId != userId.Value) return RedirectToAction("Index", "Home");
-            ViewBag.Materials = await _context.Materials.ToListAsync();
-            ViewBag.SelectedMaterials = station.Materials.Select(m => m.MaterialId).ToArray();
-            return View(station);
+
+            if (station.Organization.OwnerId != userId.Value)
+            {
+                return RedirectToAction("Index", "Home");
+            }
+
+            var viewModel = new StationEditViewModel
+            {
+                Id = station.Id,
+                Name = station.Name,
+                Phone = station.Phone,
+                Instructions = station.Instructions,
+                Address = station.Address,
+                AllMaterials = await _context.Materials.OrderBy(m => m.Name).ToListAsync(),
+                MaterialPoints = station.Materials
+                    .ToDictionary(m => m.MaterialId, m => m.PointsPerKg)
+            };
+
+            return View(viewModel);
         }
+
         [HttpPost]
-        public async Task<IActionResult> Edit(int id, RecyclingStation station, Address address, int[] selectedMaterials)
+        public async Task<IActionResult> Edit(int id, StationEditViewModel viewModel)
         {
             var userId = HttpContext.Session.GetInt32("UserId");
             var userType = HttpContext.Session.GetString("UserType");
             ViewBag.userType = userType;
+
             if (userId == null || userType != "ONG") return RedirectToAction("Index", "Home");
+            if (id != viewModel.Id) return NotFound();
+
+            if (viewModel.MaterialPoints != null)
+            {
+                var materials = await _context.Materials.ToListAsync();
+                foreach (var entry in viewModel.MaterialPoints)
+                {
+                    if (entry.Value > 999.99m)
+                    {
+                        var materialName = materials.FirstOrDefault(m => m.Id == entry.Key)?.Name ?? $"ID {entry.Key}";
+                        ModelState.AddModelError(string.Empty, $"A pontuação para '{materialName}' não pode exceder 999.99.");
+                    }
+                    if (entry.Value < 0)
+                    {
+                        var materialName = materials.FirstOrDefault(m => m.Id == entry.Key)?.Name ?? $"ID {entry.Key}";
+                        ModelState.AddModelError(string.Empty, $"A pontuação para '{materialName}' não pode ser negativa.");
+                    }
+                }
+            }
+
+            if (!ModelState.IsValid)
+            {
+                ViewBag.Error = "Erro de validação. Por favor, corrija os erros listados.";
+                viewModel.AllMaterials = await _context.Materials.OrderBy(m => m.Name).ToListAsync();
+                return View(viewModel);
+            }
+
             try
             {
                 var existingStation = await _context.RecyclingStations
@@ -107,43 +150,56 @@ namespace recicla_facil.Controllers
                     .Include(s => s.Organization)
                     .Include(s => s.Materials)
                     .FirstOrDefaultAsync(s => s.Id == id);
+
                 if (existingStation == null) return NotFound();
+
                 if (existingStation.Organization.OwnerId != userId.Value) return RedirectToAction("Index", "Home");
-                existingStation.Name = station.Name;
-                existingStation.Phone = station.Phone;
-                existingStation.Instructions = station.Instructions;
+
+                existingStation.Name = viewModel.Name;
+                existingStation.Phone = viewModel.Phone;
+                existingStation.Instructions = viewModel.Instructions;
                 existingStation.UpdatedAt = DateTime.Now;
-                existingStation.Address.Street = address.Street;
-                existingStation.Address.Number = address.Number;
-                existingStation.Address.Neighborhood = address.Neighborhood;
-                existingStation.Address.Complement = address.Complement;
-                existingStation.Address.State = address.State;
-                existingStation.Address.City = address.City;
-                existingStation.Address.PostalCode = address.PostalCode;
-                existingStation.Address.Latitude = address.Latitude;
-                existingStation.Address.Longitude = address.Longitude;
+                existingStation.Address.Street = viewModel.Address.Street;
+                existingStation.Address.Number = viewModel.Address.Number;
+                existingStation.Address.Neighborhood = viewModel.Address.Neighborhood;
+                existingStation.Address.Complement = viewModel.Address.Complement;
+                existingStation.Address.State = viewModel.Address.State;
+                existingStation.Address.City = viewModel.Address.City;
+                existingStation.Address.PostalCode = viewModel.Address.PostalCode;
+                existingStation.Address.Latitude = viewModel.Address.Latitude;
+                existingStation.Address.Longitude = viewModel.Address.Longitude;
+
                 _context.RecyclingStationMaterials.RemoveRange(existingStation.Materials);
-                if (selectedMaterials != null && selectedMaterials.Length > 0)
+
+                if (viewModel.MaterialPoints != null)
                 {
-                    foreach (var materialId in selectedMaterials)
+                    foreach (var materialEntry in viewModel.MaterialPoints)
                     {
-                        var stationMaterial = new RecyclingStationMaterial
+                        var materialId = materialEntry.Key;
+                        var points = materialEntry.Value;
+
+                        if (points > 0)
                         {
-                            RecyclingStationId = existingStation.Id,
-                            MaterialId = materialId,
-                            PointsPerKg = 10.0m
-                        };
-                        _context.RecyclingStationMaterials.Add(stationMaterial);
+                            var stationMaterial = new RecyclingStationMaterial
+                            {
+                                RecyclingStationId = existingStation.Id,
+                                MaterialId = materialId,
+                                PointsPerKg = points
+                            };
+                            _context.RecyclingStationMaterials.Add(stationMaterial);
+                        }
                     }
                 }
+
                 await _context.SaveChangesAsync();
+
                 return RedirectToAction("Details", new { id = id });
             }
             catch (Exception ex)
             {
                 ViewBag.Error = "Erro ao atualizar ponto: " + ex.Message;
-                ViewBag.Materials = await _context.Materials.ToListAsync();
-                return View(station);
+                viewModel.AllMaterials = await _context.Materials.OrderBy(m => m.Name).ToListAsync();
+                return View(viewModel);
             }
         }
     }

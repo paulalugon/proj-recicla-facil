@@ -1,4 +1,4 @@
-@model RecyclingStation
+@model recicla_facil.Models.StationEditViewModel
 @{
     ViewData["Title"] = "Editar Ponto";
 }
@@ -12,75 +12,99 @@
         {
             <div class="alert alert-danger">@ViewBag.Error</div>
         }
+
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
         <form method="post" asp-controller="Station" asp-action="Edit" asp-route-id="@Model.Id">
+
+            <input type="hidden" asp-for="Id" />
+
             <h5 class="text-success mb-3">Informações do Ponto</h5>
             <div class="row">
                 <div class="col-md-8 mb-3">
-                    <label class="form-label">Nome do Ponto *</label>
-                    <input type="text" class="form-control" name="Name" value="@Model.Name" required>
+                    <label asp-for="Name" class="form-label">Nome do Ponto *</label>
+                    <input type="text" class="form-control" asp-for="Name" required>
                 </div>
                 <div class="col-md-4 mb-3">
-                    <label class="form-label">Telefone</label>
-                    <input type="text" class="form-control" name="Phone" value="@Model.Phone">
+                    <label asp-for="Phone" class="form-label">Telefone</label>
+                    <input type="text" class="form-control" asp-for="Phone">
                 </div>
             </div>
             <div class="mb-3">
-                <label class="form-label">Instruções Especiais</label>
-                <textarea class="form-control" name="Instructions" rows="3">@Model.Instructions</textarea>
+                <label asp-for="Instructions" class="form-label">Instruções Especiais</label>
+                <textarea class="form-control" asp-for="Instructions" rows="3"></textarea>
             </div>
+
             <h5 class="text-success mt-4 mb-3">Endereço</h5>
             <div class="row">
                 <div class="col-md-3 mb-3">
-                    <label class="form-label">CEP *</label>
-                    <input type="text" class="form-control" name="Address.PostalCode" value="@Model.Address.PostalCode" required>
+                    <label asp-for="Address.PostalCode" class="form-label">CEP *</label>
+                    <input type="text" class="form-control" asp-for="Address.PostalCode" required>
                 </div>
                 <div class="col-md-7 mb-3">
-                    <label class="form-label">Rua *</label>
-                    <input type="text" class="form-control" name="Address.Street" value="@Model.Address.Street" required>
+                    <label asp-for="Address.Street" class="form-label">Rua *</label>
+                    <input type="text" class="form-control" asp-for="Address.Street" required>
                 </div>
                 <div class="col-md-2 mb-3">
-                    <label class="form-label">Número *</label>
-                    <input type="text" class="form-control" name="Address.Number" value="@Model.Address.Number" required>
+                    <label asp-for="Address.Number" class="form-label">Número *</label>
+                    <input type="text" class="form-control" asp-for="Address.Number" required>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-4 mb-3">
-                    <label class="form-label">Bairro *</label>
-                    <input type="text" class="form-control" name="Address.Neighborhood" value="@Model.Address.Neighborhood" required>
+                    <label asp-for="Address.Neighborhood" class="form-label">Bairro *</label>
+                    <input type="text" class="form-control" asp-for="Address.Neighborhood" required>
                 </div>
                 <div class="col-md-4 mb-3">
-                    <label class="form-label">Cidade *</label>
-                    <input type="text" class="form-control" name="Address.City" value="@Model.Address.City" required>
+                    <label asp-for="Address.City" class="form-label">Cidade *</label>
+                    <input type="text" class="form-control" asp-for="Address.City" required>
                 </div>
                 <div class="col-md-2 mb-3">
-                    <label class="form-label">Estado *</label>
-                    <input type="text" class="form-control" name="Address.State" value="@Model.Address.State" maxlength="2" required>
+                    <label asp-for="Address.State" class="form-label">Estado *</label>
+                    <input type="text" class="form-control" asp-for="Address.State" maxlength="2" required>
                 </div>
                 <div class="col-md-2 mb-3">
-                    <label class="form-label">Compl.</label>
-                    <input type="text" class="form-control" name="Address.Complement" value="@Model.Address.Complement">
+                    <label asp-for="Address.Complement" class="form-label">Compl.</label>
+                    <input type="text" class="form-control" asp-for="Address.Complement">
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-6 mb-3">
-                    <label class="form-label">Latitude *</label>
-                    <input type="number" step="0.00000001" class="form-control" name="Address.Latitude" value="@Model.Address.Latitude" required>
+                    <label asp-for="Address.Latitude" class="form-label">Latitude *</label>
+                    <input type="number" step="0.00000001" class="form-control" asp-for="Address.Latitude" required>
                 </div>
                 <div class="col-md-6 mb-3">
-                    <label class="form-label">Longitude *</label>
-                    <input type="number" step="0.00000001" class="form-control" name="Address.Longitude" value="@Model.Address.Longitude" required>
+                    <label asp-for="Address.Longitude" class="form-label">Longitude *</label>
+                    <input type="number" step="0.00000001" class="form-control" asp-for="Address.Longitude" required>
                 </div>
             </div>
-            <h5 class="text-success mt-4 mb-3">Materiais Aceitos</h5>
-            @{
-                var selectedMaterials = ViewBag.SelectedMaterials as int[];
-            }
-            @foreach (var material in ViewBag.Materials as List<Material>)
+
+            <h5 class="text-success mt-4 mb-3">Pontuação dos Materiais Aceitos</h5>
+            <p class="text-muted">Defina a pontuação (por Kg) para cada material. Use 0 (zero) para não aceitar o material no ponto.</p>
+
+            <p class="text-warning small mb-3"><i class="bi bi-exclamation-triangle-fill"></i> O valor máximo de pontos por Kg é 999.99.</p>
+
+            @foreach (var material in Model.AllMaterials)
             {
-                var isChecked = selectedMaterials != null && selectedMaterials.Contains(material.Id);
-                <div class="form-check">
-                    <input class="form-check-input" type="checkbox" name="selectedMaterials" value="@material.Id" id="material_@material.Id" @(isChecked ? "checked" : "")>
-                    <label class="form-check-label" for="material_@material.Id">@material.Name - @material.Description</label>
+                Model.MaterialPoints.TryGetValue(material.Id, out decimal currentPoints);
+                <div class="row mb-2 align-items-center">
+                    <div class="col-md-6">
+                        <label class="form-label mb-0">@material.Name</label>
+                        <small class="text-muted d-block">@material.Description</small>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="input-group">
+                            <input type="number"
+                                   class="form-control"
+                                   name="MaterialPoints[@material.Id]"
+                                   value="@currentPoints.ToString("F2", System.Globalization.CultureInfo.InvariantCulture)"
+                                   step="0.1"
+                                   min="0"
+                                   max="999.99">
+
+                            <span class="input-group-text">pontos/Kg</span>
+                        </div>
+                    </div>
                 </div>
             }
             <button type="submit" class="btn btn-primary btn-lg mt-4 w-100">

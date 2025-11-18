@@ -164,12 +164,12 @@
 | **Requisito Associado** |                                                                                    RF-009 - Sistema deve calcular e atribuir pontos                                                                                     |
 |      **Objetivo**       |                                                                               Verificar cálculo correto de pontos e atribuição ao usuário                                                                               |
 |  **Passos Executados**  |                 1. Usuário registra coleta (5kg papelão + 3kg plástico)<br>2. Sistema calcula pontos<br>3. ONG confirma coleta<br>4. Sistema atribui pontos ao usuário<br>5. Verificar saldo do usuário                 |
-|  **Dados de Entrada**   |                                                                   Papelão: 5kg × 10pts/kg = 50pts<br>Plástico: 3kg × 10pts/kg = 30pts<br>Total: 80pts                                                                   |
+|  **Dados de Entrada**   |                                                                   Papelão: 5kg × 777pts/kg = 3885pts<br>Plástico: 3kg × 999pts/kg = 2997pts<br>Total: 6882pts                                                                   |
 | **Resultado Esperado**  |                                                                     Pontos calculados no registro (80pts) e creditados ao usuário após confirmação                                                                      |
 |  **Resultado Obtido**   | ✅ **Cálculo:** 80 pontos calculados corretamente na criação da coleta.<br>✅ **Atribuição:** Após confirmação da ONG, saldo do usuário aumentou de 120pts para 200pts (120 + 80). Campo UpdatedAt do usuário atualizado. |
 |       **Status**        |                                                                                                      **APROVADO**                                                                                                       |
 |     **Observações**     |                                                         Pontos ficam "reservados" com status PENDING até confirmação. Se rejeitado, pontos não são creditados.                                                          |
-|     **Evidências**      |                                                                                                                                                                                                                         |
+|     **Evidências**      |          ![Evidência](img/ct009-evidencia.png)                                                                                                                                                                                                               |
 
 ---
 
@@ -185,7 +185,7 @@
 |  **Resultado Obtido**   | ✅ Ranking exibido corretamente com top 100 usuários. Ordenação decrescente por pontos funcionando. Apenas usuários PF e PJ aparecem (ONGs excluídas). Top 3 com destaque visual especial (ouro, prata, bronze). Cada linha mostra: posição, nome, tipo e pontos. |
 |       **Status**        |                                                                                                                           **APROVADO**                                                                                                                           |
 |     **Observações**     |                                                                           Interface motivacional com medalhas para top 3. Sistema atualiza em tempo real quando pontos são creditados.                                                                           |
-|     **Evidências**      |                                                                                                                                                                                                                                                                  |
+|     **Evidências**      |               ![Evidência](img/ct010-evidencia.png)                                                                                                                                                                                                                                                   |
 
 ---
 

@@ -202,6 +202,7 @@ namespace recicla_facil.Controllers
                 _logger.LogInformation("Endereço salvo com ID: {AddressId}", address.Id);
 
                 user.AddressId = address.Id;
+                user.Address = null;
                 user.CreatedAt = DateTime.Now;
                 user.UpdatedAt = DateTime.Now;
                 user.Points = 0;

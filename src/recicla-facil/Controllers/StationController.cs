@@ -14,6 +14,10 @@ namespace recicla_facil.Controllers
             var userId = HttpContext.Session.GetInt32("UserId");
             if (userId == null) return RedirectToAction("Login", "Auth");
             var stations = _context.RecyclingStations.Include(s => s.Address).Include(s => s.Organization).Include(s => s.Materials).ThenInclude(m => m.Material).AsQueryable();
+            if (userType == "ONG")
+            {
+                stations = stations.Where(s => s.Organization.OwnerId == userId.Value);
+            }
             if (!string.IsNullOrEmpty(city)) stations = stations.Where(s => s.Address.City.Contains(city));
             if (materialId.HasValue) stations = stations.Where(s => s.Materials.Any(m => m.MaterialId == materialId));
             ViewBag.Materials = await _context.Materials.ToListAsync();
@@ -52,6 +56,7 @@ namespace recicla_facil.Controllers
                 _context.Addresses.Add(address);
                 await _context.SaveChangesAsync();
                 station.AddressId = address.Id;
+                station.Address = null;
                 station.OrganizationId = org.Id;
                 station.CreatedAt = DateTime.Now;
                 station.UpdatedAt = DateTime.Now;

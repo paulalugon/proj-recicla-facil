@@ -187,27 +187,34 @@
                 }
             });
 
-            // Máscara automática para CPF/CNPJ
-            emailInput.addEventListener('input', function() {
-                let value = this.value.replace(/\D/g, ''); // Remove caracteres não numéricos
+            // NOTE
+            // comentado por hora:
+            // devido ao seguinte:
+            // A mascara abaixo, não permitira fazer login com emails que começam com digitos
+            // por exemplo: 1932@1932.com não seria valido. Logo a mascara está errada
 
-                // Só aplica máscara se parecer ser CPF/CNPJ (só números)
-                if (/^\d/.test(this.value)) {
-                    if (userTypeInput.value === 'PF' && value.length <= 11) {
-                        // Máscara CPF: 000.000.000-00
-                        value = value.replace(/(\d{3})(\d)/, '$1.$2');
-                        value = value.replace(/(\d{3})(\d)/, '$1.$2');
-                        value = value.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
-                    } else if (userTypeInput.value === 'PJ' && value.length <= 14) {
-                        // Máscara CNPJ: 00.000.000/0000-00
-                        value = value.replace(/(\d{2})(\d)/, '$1.$2');
-                        value = value.replace(/(\d{3})(\d)/, '$1.$2');
-                        value = value.replace(/(\d{3})(\d)/, '$1/$2');
-                        value = value.replace(/(\d{4})(\d{1,2})$/, '$1-$2');
-                    }
-                    this.value = value;
-                }
-            });
+
+            // // Máscara automática para CPF/CNPJ
+            // emailInput.addEventListener('input', function() {
+            //     let value = this.value.replace(/\D/g, ''); // Remove caracteres não numéricos
+
+            //     // Só aplica máscara se parecer ser CPF/CNPJ (só números)
+            //     if (/^\d/.test(this.value)) {
+            //         if (userTypeInput.value === 'PF' && value.length <= 11) {
+            //             // Máscara CPF: 000.000.000-00
+            //             value = value.replace(/(\d{3})(\d)/, '$1.$2');
+            //             value = value.replace(/(\d{3})(\d)/, '$1.$2');
+            //             value = value.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+            //         } else if (userTypeInput.value === 'PJ' && value.length <= 14) {
+            //             // Máscara CNPJ: 00.000.000/0000-00
+            //             value = value.replace(/(\d{2})(\d)/, '$1.$2');
+            //             value = value.replace(/(\d{3})(\d)/, '$1.$2');
+            //             value = value.replace(/(\d{3})(\d)/, '$1/$2');
+            //             value = value.replace(/(\d{4})(\d{1,2})$/, '$1-$2');
+            //         }
+            //         this.value = value;
+            //     }
+            // });
 
             // Animação de loading no submit
             document.getElementById('loginForm').addEventListener('submit', function(e) {

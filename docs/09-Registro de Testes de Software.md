@@ -105,7 +105,7 @@
 |  **Resultado Obtido**   | ✅ Coleta registrada com sucesso. Status PENDING atribuído. Pontos calculados corretamente: Papelão (5kg × 10pts = 50pts) + Plástico (3kg × 10pts = 30pts) = 80pts. Mensagem "Coleta registrada com sucesso! Aguarde confirmação da ONG" exibida. |
 |       **Status**        |                                                                                                                   **APROVADO**                                                                                                                   |
 |     **Observações**     |                                                                        Cálculo de pontos correto. Sistema valida que pelo menos um material com peso > 0 seja informado.                                                                         |
-|     **Evidências**      |                                   ![Evidência 1 - Botão de registro de testes][(img/ct05-06/ct-05 (1))](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-2-e2-projeto-int-t4-ads-2025-2-recicla-facil/blob/registroTestes0506/docs/img/ct05-06/ct-05%20(1).png)<br>![Evidência 2 - Registro da coleta][(img/ct05-06/ct-05 (2))](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-2-e2-projeto-int-t4-ads-2025-2-recicla-facil/blob/registroTestes0506/docs/img/ct05-06/ct-05%20(2).png)<br>![Evidência 3 - Coleta registrada][(img/ct05-06/ct-05 (3))](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-2-e2-projeto-int-t4-ads-2025-2-recicla-facil/blob/registroTestes0506/docs/img/ct05-06/ct-05%20(3).png)<br>![Evidência 4 - Pontos por coleta][(img/ct05-06/ct-05 (4))](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-2-e2-projeto-int-t4-ads-2025-2-recicla-facil/blob/registroTestes0506/docs/img/ct05-06/ct-05%20(4).png)
+|     **Evidências**      | ![Evidência 1 - Botão de registro de coleta](img/ct05-06/ct-05-1.png)<br>![Evidência 2 - Tela de registro de coleta](img/ct05-06/ct-05-2.png)![Evidência 3 - Coleta registrada](img/ct-05-06/ct-05-3.png)![Evidência 4 - Pontos por KG](img/ct05-06/ct-05-4.png)
 
 ---
 
@@ -121,7 +121,7 @@
 |  **Resultado Obtido**   | ✅ Lista exibida corretamente em ordem decrescente de data. Detalhes completos disponíveis: data, ponto de coleta, endereço, materiais com pesos, pontos calculados, status (PENDING/CONFIRMED/REJECTED), e data/responsável pela confirmação quando aplicável. |
 |       **Status**        |                                                                                                                          **APROVADO**                                                                                                                          |
 |     **Observações**     |                                                                        Badges coloridos facilitam identificação de status. Para ONGs, exibe coletas de todos os pontos da organização.                                                                         |
-|     **Evidências**      |                                                      ![Evidência 1 - Botão de historico](img/ct05-06/ct-06 (1))<br>![Evidência 2 - Historico de coletas](img/ct05-06/ct-06 (2))                                                                                                                                                                                           |
+|     **Evidências**      |    ![Evidência 1 - Botão de historico](img/ct05-06/ct-06-1.png)<br>![Evidência 2 - Historico de coletas](img/ct05-06/ct-06-2.png)                                      |
 
 ---
 

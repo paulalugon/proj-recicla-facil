@@ -12,4 +12,4 @@ ReciclaFacil
 
 ## Vídeo de apresentação - Etapa 05
 
-[Vídeo apresentação do projeto](https://drive.google.com/file/d/1zriU7opbp-9Ny195sbCoSkJWiuzbqbiJ/view?usp=sharing)
+[Vídeo apresentação do projeto](https://drive.google.com/file/d/1lub5mEwAzS51WYP64w-dmgJ8w7UCS7Lk/view?usp=sharing)
